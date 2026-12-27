@@ -2,228 +2,618 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Votación Freestyle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Votación Freestyle Alliance</title>
   <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f1115" />
   <style>
     :root {
       --bg: #0f1115;
-      --card: #181c24;
-      --accent: #00e5a8;
-      --accent2: #ff4d6d;
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
+      --card: #171a21;
+      --card-2: #1f242e;
+      --border: #2c3340;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent-a: #00e5a8;
+      --accent-b: #ff4d6d;
+      --warn: #fbbf24;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 14px;
+      padding-bottom: 110px;
     }
-    .app { max-width: 680px; margin: 0 auto; }
-    h1 { font-size: 1.2rem; margin: 0 0 10px; text-align: center; }
-    .rounds {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    header {
+      padding: 12px 14px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .round-btn {
-      border: 1px solid #2b3240; background: var(--card); color: var(--text);
-      padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .round-btn.active { background: var(--accent); color: #08120e; border-color: var(--accent); }
-    .board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mc {
-      background: var(--card); border-radius: 14px; padding: 12px;
-      border: 1px solid #262c38;
+    h1 { font-size: 16px; margin: 0; letter-spacing: 0.2px; }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .mc input {
-      width: 100%; background: #101319; color: var(--text); border: 1px solid #2c3342;
-      border-radius: 8px; padding: 8px; font-size: 1rem; font-weight: 700; text-align: center;
+    button:active { transform: scale(0.97); }
+    button.active {
+      background: var(--accent-a);
+      color: #091310;
+      border-color: var(--accent-a);
     }
-    .score {
-      font-size: 2.3rem; font-weight: 800; text-align: center; margin: 10px 0 4px;
+    button.active-b {
+      background: var(--accent-b);
+      color: #fff;
+      border-color: var(--accent-b);
     }
-    .mc-a .score { color: var(--accent); }
-    .mc-b .score { color: var(--accent2); }
-    .sub { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
-    .pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .pts button {
-      padding: 12px 6px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
-      background: #232936; color: var(--text); cursor: pointer;
+    button.danger {
+      color: #fda4af;
+      border-color: #7f1d1d;
+      background: #2b1419;
     }
-    .pts button:active { transform: scale(0.96); }
-    .extras { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .extra-btn {
-      flex: 1; min-width: 72px; padding: 7px 6px; border-radius: 8px;
-      border: 1px solid #323a4b; background: transparent; color: var(--muted); font-size: 0.78rem; cursor: pointer;
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 14px 6px;
+      scrollbar-width: none;
     }
-    .extra-btn.on { background: #263145; color: var(--text); border-color: var(--accent); }
-    .footer {
-      margin-top: 12px; background: var(--card); border-radius: 14px; padding: 12px;
-      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      white-space: nowrap;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
     }
-    .verdict { font-weight: 700; font-size: 0.95rem; }
-    .actions { display: flex; gap: 8px; }
-    .btn-sec {
-      padding: 9px 12px; border-radius: 10px; border: 1px solid #333b4d;
-      background: #1d222c; color: var(--text); font-weight: 600; cursor: pointer;
+    .section {
+      margin: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
     }
-    .btn-danger { border-color: #6b2737; color: #ff8fa3; }
+    .teams-setup {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .team-box h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .team-box.a h3 { color: var(--accent-a); }
+    .team-box.b h3 { color: var(--accent-b); }
+    input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .pattern-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .team-block {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .team-title { font-weight: 700; font-size: 14px; }
+    .team-title.a { color: var(--accent-a); }
+    .team-title.b { color: var(--accent-b); }
+    .team-round-score { font-size: 13px; color: var(--muted); }
+    .scroll-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x proximity;
+    }
+    .pattern-card {
+      flex: 0 0 164px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      scroll-snap-align: start;
+    }
+    .pattern-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .mc-chip {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      max-width: 108px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .score-btn {
+      padding: 7px 0;
+      font-size: 12px;
+      text-align: center;
+      background: var(--bg);
+    }
+    .score-btn.selected-a {
+      background: var(--accent-a);
+      color: #091310;
+      border-color: var(--accent-a);
+    }
+    .score-btn.selected-b {
+      background: var(--accent-b);
+      color: #fff;
+      border-color: var(--accent-b);
+    }
+    .resp-btn {
+      width: 100%;
+      padding: 6px;
+      font-size: 12px;
+      background: var(--bg);
+    }
+    .resp-btn.on {
+      background: var(--warn);
+      color: #1f1600;
+      border-color: var(--warn);
+    }
+    .extras-box {
+      margin-top: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      gap: 8px;
+    }
+    .extra-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .extra-label { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 58px; }
+    .extra-btns { display: flex; gap: 4px; flex: 1; }
+    .extra-btns button { flex: 1; padding: 5px 0; font-size: 12px; }
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 30;
+    }
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .sb-team { font-size: 18px; font-weight: 800; }
+    .sb-team.a { color: var(--accent-a); }
+    .sb-team.b { color: var(--accent-b); }
+    .sb-center { text-align: center; font-size: 12px; color: var(--muted); flex: 1; }
+    .sb-mvp { font-size: 12px; color: var(--warn); font-weight: 700; margin-top: 2px; }
+    .hidden { display: none; }
+    .mvp-list { display: grid; gap: 6px; margin-top: 8px; }
+    .mvp-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: var(--card-2);
+      border-radius: 8px;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <h1>Planilla Freestyle</h1>
-    <div class="rounds" id="rounds"></div>
-
-    <div class="board">
-      <div class="mc mc-a">
-        <input id="nameA" value="MC 1" aria-label="Nombre MC 1" />
-        <div class="score" id="scoreA">0</div>
-        <div class="sub" id="roundSubA">Ronda: 0</div>
-        <div class="pts" id="ptsA"></div>
-        <div class="extras" id="extrasA"></div>
-      </div>
-
-      <div class="mc mc-b">
-        <input id="nameB" value="MC 2" aria-label="Nombre MC 2" />
-        <div class="score" id="scoreB">0</div>
-        <div class="sub" id="roundSubB">Ronda: 0</div>
-        <div class="pts" id="ptsB"></div>
-        <div class="extras" id="extrasB"></div>
+  <header>
+    <div class="top-row">
+      <h1>Planilla Freestyle</h1>
+      <div class="btn-row">
+        <button id="btn-names" onclick="toggleNames()">Nombres</button>
+        <button class="danger" onclick="resetAll()">Reiniciar</button>
       </div>
     </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button id="fmt-1" onclick="setFormat(1)">1vs1</button>
+      <button id="fmt-2" onclick="setFormat(2)">2vs2</button>
+      <button id="fmt-3" onclick="setFormat(3)">3vs3</button>
+    </div>
+  </header>
 
-    <div class="footer">
-      <div class="verdict" id="verdict">Empate (0.0 pts)</div>
-      <div class="actions">
-        <button class="btn-sec" id="undoBtn">Deshacer</button>
-        <button class="btn-sec btn-danger" id="resetBtn">Reiniciar</button>
+  <section id="names-panel" class="section hidden">
+    <div class="teams-setup">
+      <div class="team-box a">
+        <h3>Equipo A</h3>
+        <div id="inputs-a"></div>
+      </div>
+      <div class="team-box b">
+        <h3>Equipo B</h3>
+        <div id="inputs-b"></div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <nav class="tabs" id="round-tabs"></nav>
+
+  <main id="round-container"></main>
+
+  <section class="section">
+    <div style="font-size:13px; font-weight:700; color:var(--warn);">Ranking MVP (patrones + respuestas)</div>
+    <div class="mvp-list" id="mvp-list"></div>
+  </section>
+
+  <footer class="footer-bar">
+    <div class="scoreboard">
+      <div class="sb-team a" id="total-a">0</div>
+      <div class="sb-center">
+        <div id="status-diff">Empate</div>
+        <div class="sb-mvp" id="mvp-badge">MVP: -</div>
+      </div>
+      <div class="sb-team b" id="total-b">0</div>
+    </div>
+  </footer>
 
   <script>
-    const ROUNDS = ["Easy", "Hard", "Temáticas", "Réplica"];
-    const VALUES = [0, 0.5, 1, 2, 3, 4];
-    const EXTRAS = ["Flow", "Técnica", "Escena"];
-    const STORAGE_KEY = "freestyle_vote_v1";
+    // Configuración modular de rondas: fácil de ampliar cuando definas la liga
+    const ROUNDS_CONFIG = [
+      { id: 'tematicas', name: 'Temáticas', patterns: 4 },
+      { id: 'min1', name: 'Minuto 1', patterns: 6 },
+      { id: 'min2', name: 'Minuto 2', patterns: 6 },
+      { id: '4x4', name: '4x4', patterns: 6 }
+    ];
+
+    const BASE_SCORES = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4];
+    const EXTRA_SCORES = [0, 0.5, 1, 1.5, 2];
+    const STORAGE_KEY = 'vfa_planilla_v1';
 
     let state = loadState();
+    let activeRoundId = ROUNDS_CONFIG[0].id;
 
-    function defaultState() {
-      const rounds = {};
-      ROUNDS.forEach(r => {
-        rounds[r] = { A: 0, B: 0, extrasA: [], extrasB: [] };
+    function createEmptyRound(cfg, fmt) {
+      const makeTeamRound = () => ({
+        order: 1,
+        flow: 0,
+        tecnica: 0,
+        patterns: Array.from({ length: cfg.patterns }, (_, i) => ({
+          mcIdx: i % fmt,
+          score: 0,
+          resp: false
+        }))
       });
-      return { nameA: "MC 1", nameB: "MC 2", currentRound: ROUNDS[0], rounds, history: [] };
+      return { a: makeTeamRound(), b: makeTeamRound() };
+    }
+
+    function createDefaultState(fmt = 2) {
+      const rounds = {};
+      ROUNDS_CONFIG.forEach(cfg => {
+        rounds[cfg.id] = createEmptyRound(cfg, fmt);
+      });
+      return {
+        format: fmt,
+        names: {
+          a: ['A1', 'A2', 'A3'],
+          b: ['B1', 'B2', 'B3']
+        },
+        rounds
+      };
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
-      } catch {
-        return defaultState();
+        if (!raw) return createDefaultState(2);
+        const parsed = JSON.parse(raw);
+        ROUNDS_CONFIG.forEach(cfg => {
+          if (!parsed.rounds[cfg.id]) {
+            parsed.rounds[cfg.id] = createEmptyRound(cfg, parsed.format || 2);
+          }
+        });
+        return parsed;
+      } catch (e) {
+        return createDefaultState(2);
       }
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    function addPoints(side, val) {
-      const r = state.currentRound;
-      state.history.push(JSON.stringify(state));
-      state.rounds[r][side] = +(state.rounds[r][side] + val).toFixed(1);
+    function fmtNum(n) {
+      return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
+
+    function toggleNames() {
+      document.getElementById('names-panel').classList.toggle('hidden');
+    }
+
+    function setFormat(fmt) {
+      state.format = fmt;
+      ROUNDS_CONFIG.forEach(cfg => {
+        ['a', 'b'].forEach(team => {
+          const r = state.rounds[cfg.id][team];
+          r.patterns.forEach((p, idx) => {
+            p.mcIdx = Math.floor(idx / (r.order || 1)) % fmt;
+          });
+        });
+      });
       saveState();
       render();
     }
 
-    function toggleExtra(side, label) {
-      const r = state.currentRound;
-      const key = side === "A" ? "extrasA" : "extrasB";
-      state.history.push(JSON.stringify(state));
-      const arr = state.rounds[r][key];
-      const idx = arr.indexOf(label);
-      if (idx >= 0) arr.splice(idx, 1);
-      else arr.push(label);
+    function applyOrder(roundId, team, blockSize) {
+      const r = state.rounds[roundId][team];
+      r.order = blockSize;
+      r.patterns.forEach((p, idx) => {
+        p.mcIdx = Math.floor(idx / blockSize) % state.format;
+      });
       saveState();
       render();
+    }
+
+    function cycleMc(roundId, team, pIdx) {
+      if (state.format === 1) return;
+      const p = state.rounds[roundId][team].patterns[pIdx];
+      p.mcIdx = (p.mcIdx + 1) % state.format;
+      saveState();
+      render();
+    }
+
+    function setPatternScore(roundId, team, pIdx, val) {
+      state.rounds[roundId][team].patterns[pIdx].score = val;
+      saveState();
+      render();
+    }
+
+    function toggleResp(roundId, team, pIdx) {
+      const p = state.rounds[roundId][team].patterns[pIdx];
+      p.resp = !p.resp;
+      saveState();
+      render();
+    }
+
+    function setExtra(roundId, team, field, val) {
+      state.rounds[roundId][team][field] = val;
+      saveState();
+      render();
+    }
+
+    function updateName(team, idx, val) {
+      state.names[team][idx] = val || `${team.toUpperCase()}${idx + 1}`;
+      saveState();
+      renderRound();
+      renderTotals();
+    }
+
+    function resetAll() {
+      if (!confirm('¿Reiniciar todos los puntajes?')) return;
+      const keepNames = state.names;
+      const keepFmt = state.format;
+      state = createDefaultState(keepFmt);
+      state.names = keepNames;
+      saveState();
+      render();
+    }
+
+    function renderNames() {
+      ['a', 'b'].forEach(team => {
+        const box = document.getElementById(`inputs-${team}`);
+        box.innerHTML = '';
+        for (let i = 0; i < state.format; i++) {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.value = state.names[team][i];
+          inp.placeholder = `MC ${i + 1}`;
+          inp.oninput = (e) => updateName(team, i, e.target.value);
+          box.appendChild(inp);
+        }
+      });
+    }
+
+    function renderTabs() {
+      const el = document.getElementById('round-tabs');
+      el.innerHTML = '';
+      ROUNDS_CONFIG.forEach(cfg => {
+        const btn = document.createElement('button');
+        btn.className = 'tab' + (cfg.id === activeRoundId ? ' active' : '');
+        btn.textContent = `${cfg.name} (${cfg.patterns})`;
+        btn.onclick = () => { activeRoundId = cfg.id; render(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function getTeamRoundTotal(teamRound) {
+      const pSum = teamRound.patterns.reduce((acc, p) => acc + p.score + (p.resp ? 0.5 : 0), 0);
+      return pSum + teamRound.flow + teamRound.tecnica;
+    }
+
+    function renderTeamBlock(roundId, team) {
+      const tr = state.rounds[roundId][team];
+      const isA = team === 'a';
+      const label = isA ? 'Equipo A' : 'Equipo B';
+      const roundTotal = getTeamRoundTotal(tr);
+
+      const orderButtons = state.format > 1
+        ? `<div class="btn-row">
+            ${[1, 2, 3].map(sz => `<button class="${tr.order === sz ? (isA ? 'active' : 'active-b') : ''}" onclick="applyOrder('${roundId}','${team}',${sz})">${sz}y${sz}</button>`).join('')}
+           </div>`
+        : '';
+
+      const cards = tr.patterns.map((p, idx) => {
+        const mcName = state.names[team][p.mcIdx] || `${team.toUpperCase()}${p.mcIdx + 1}`;
+        const scoreButtons = BASE_SCORES.map(v => {
+          const sel = p.score === v ? (isA ? 'selected-a' : 'selected-b') : '';
+          return `<button class="score-btn ${sel}" onclick="setPatternScore('${roundId}','${team}',${idx},${v})">${fmtNum(v)}</button>`;
+        }).join('');
+        return `
+          <div class="pattern-card">
+            <div class="pattern-top">
+              <span>P${idx + 1}</span>
+              <button class="mc-chip" title="Tocar para cambiar MC" onclick="cycleMc('${roundId}','${team}',${idx})">${mcName}</button>
+            </div>
+            <div class="score-grid">${scoreButtons}</div>
+            <button class="resp-btn ${p.resp ? 'on' : ''}" onclick="toggleResp('${roundId}','${team}',${idx})">
+              ${p.resp ? 'Respuesta (+0.5) ✓' : 'Respuesta (+0.5)'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const renderExtraRow = (field, title) => `
+        <div class="extra-row">
+          <div class="extra-label">${title}</div>
+          <div class="extra-btns">
+            ${EXTRA_SCORES.map(v => {
+              const sel = tr[field] === v ? (isA ? 'active' : 'active-b') : '';
+              return `<button class="${sel}" onclick="setExtra('${roundId}','${team}','${field}',${v})">${fmtNum(v)}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="team-block">
+          <div class="team-header">
+            <div class="team-title ${team}">${label}</div>
+            <div class="team-round-score">Ronda: <b>${fmtNum(roundTotal)}</b></div>
+          </div>
+          ${state.format > 1 ? `<div class="pattern-controls"><span>Reparto automático:</span>${orderButtons}</div>` : ''}
+          <div class="scroll-row">${cards}</div>
+          <div class="extras-box">
+            ${renderExtraRow('flow', 'Flow')}
+            ${renderExtraRow('tecnica', 'Técnica')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRound() {
+      const cfg = ROUNDS_CONFIG.find(r => r.id === activeRoundId);
+      const container = document.getElementById('round-container');
+      container.innerHTML = `
+        <section class="section">
+          <div style="font-size:15px; font-weight:800; margin-bottom:2px;">${cfg.name} — ${cfg.patterns} patrones</div>
+          <div style="font-size:12px; color:var(--muted);">Deslizá horizontalmente para votar cada casilla. Tocá el nombre arriba si cambian el orden.</div>
+          ${renderTeamBlock(cfg.id, 'a')}
+          ${renderTeamBlock(cfg.id, 'b')}
+        </section>
+      `;
+    }
+
+    function renderTotals() {
+      let totalA = 0;
+      let totalB = 0;
+      const mcTotals = [];
+
+      ['a', 'b'].forEach(team => {
+        for (let i = 0; i < state.format; i++) {
+          mcTotals.push({
+            team,
+            name: state.names[team][i] || `${team.toUpperCase()}${i + 1}`,
+            pts: 0
+          });
+        }
+      });
+
+      ROUNDS_CONFIG.forEach(cfg => {
+        const ra = state.rounds[cfg.id].a;
+        const rb = state.rounds[cfg.id].b;
+        totalA += getTeamRoundTotal(ra);
+        totalB += getTeamRoundTotal(rb);
+
+        ['a', 'b'].forEach(team => {
+          const tr = state.rounds[cfg.id][team];
+          tr.patterns.forEach(p => {
+            const idx = (team === 'a' ? 0 : state.format) + p.mcIdx;
+            if (mcTotals[idx]) mcTotals[idx].pts += p.score + (p.resp ? 0.5 : 0);
+          });
+        });
+      });
+
+      document.getElementById('total-a').textContent = fmtNum(totalA);
+      document.getElementById('total-b').textContent = fmtNum(totalB);
+
+      const diff = totalA - totalB;
+      const statusEl = document.getElementById('status-diff');
+      if (diff === 0) statusEl.textContent = 'Empate';
+      else if (diff > 0) statusEl.textContent = `Ventaja Equipo A (+${fmtNum(diff)})`;
+      else statusEl.textContent = `Ventaja Equipo B (+${fmtNum(Math.abs(diff))})`;
+
+      mcTotals.sort((x, y) => y.pts - x.pts);
+      const top = mcTotals[0];
+      document.getElementById('mvp-badge').textContent =
+        top && top.pts > 0 ? `MVP: ${top.name} (${fmtNum(top.pts)})` : 'MVP: -';
+
+      document.getElementById('mvp-list').innerHTML = mcTotals.map(m => `
+        <div class="mvp-item">
+          <span style="color:${m.team === 'a' ? 'var(--accent-a)' : 'var(--accent-b)'}; font-weight:700;">${m.name}</span>
+          <span><b>${fmtNum(m.pts)}</b> pts</span>
+        </div>
+      `).join('');
     }
 
     function render() {
-      const roundsEl = document.getElementById("rounds");
-      roundsEl.innerHTML = "";
-      ROUNDS.forEach(r => {
-        const btn = document.createElement("button");
-        btn.className = "round-btn" + (state.currentRound === r ? " active" : "");
-        btn.textContent = r;
-        btn.onclick = () => { state.currentRound = r; saveState(); render(); };
-        roundsEl.appendChild(btn);
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`fmt-${n}`).className = state.format === n ? 'active' : '';
       });
-
-      document.getElementById("nameA").value = state.nameA;
-      document.getElementById("nameB").value = state.nameB;
-
-      let totalA = 0, totalB = 0;
-      ROUNDS.forEach(r => {
-        totalA += state.rounds[r].A + state.rounds[r].extrasA.length * 0.5;
-        totalB += state.rounds[r].B + state.rounds[r].extrasB.length * 0.5;
-      });
-
-      const cur = state.rounds[state.currentRound];
-      const curA = cur.A + cur.extrasA.length * 0.5;
-      const curB = cur.B + cur.extrasB.length * 0.5;
-
-      document.getElementById("scoreA").textContent = totalA.toFixed(1);
-      document.getElementById("scoreB").textContent = totalB.toFixed(1);
-      document.getElementById("roundSubA").textContent = `${state.currentRound}: ${curA.toFixed(1)}`;
-      document.getElementById("roundSubB").textContent = `${state.currentRound}: ${curB.toFixed(1)}`;
-
-      ["A", "B"].forEach(side => {
-        const ptsBox = document.getElementById("pts" + side);
-        ptsBox.innerHTML = "";
-        VALUES.forEach(v => {
-          const b = document.createElement("button");
-          b.textContent = v === 0 ? "0" : `+${v}`;
-          b.onclick = () => addPoints(side, v);
-          ptsBox.appendChild(b);
-        });
-
-        const exBox = document.getElementById("extras" + side);
-        exBox.innerHTML = "";
-        const activeList = cur[side === "A" ? "extrasA" : "extrasB"];
-        EXTRAS.forEach(label => {
-          const b = document.createElement("button");
-          const on = activeList.includes(label);
-          b.className = "extra-btn" + (on ? " on" : "");
-          b.textContent = `${label} ${on ? "(+0.5)" : ""}`;
-          b.onclick = () => toggleExtra(side, label);
-          exBox.appendChild(b);
-        });
-      });
-
-      const diff = +(totalA - totalB).toFixed(1);
-      const verdict = document.getElementById("verdict");
-      if (diff === 0) verdict.textContent = "Empate / Réplica (0.0 dif)";
-      else if (diff > 0) verdict.textContent = `Ventaja ${state.nameA} (+${diff.toFixed(1)})`;
-      else verdict.textContent = `Ventaja ${state.nameB} (+${Math.abs(diff).toFixed(1)})`;
+      renderNames();
+      renderTabs();
+      renderRound();
+      renderTotals();
     }
-
-    document.getElementById("nameA").oninput = e => { state.nameA = e.target.value; saveState(); render(); };
-    document.getElementById("nameB").oninput = e => { state.nameB = e.target.value; saveState(); render(); };
-    document.getElementById("undoBtn").onclick = () => {
-      if (!state.history.length) return;
-      state = JSON.parse(state.history.pop());
-      saveState();
-      render();
-    };
-    document.getElementById("resetBtn").onclick = () => {
-      state = defaultState();
-      saveState();
-      render();
-    };
 
     render();
   </script>
