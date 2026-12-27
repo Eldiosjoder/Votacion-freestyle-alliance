@@ -18,7 +18,12 @@
       --accent-b: #ff4d6d;
       --warn: #fbbf24;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -26,6 +31,7 @@
       color: var(--text);
       padding-bottom: 110px;
     }
+
     header {
       padding: 12px 14px;
       background: var(--card);
@@ -34,9 +40,27 @@
       top: 0;
       z-index: 20;
     }
-    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    h1 { font-size: 16px; margin: 0; letter-spacing: 0.2px; }
-    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 16px;
+      margin: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     button {
       background: var(--card-2);
       color: var(--text);
@@ -48,19 +72,78 @@
       cursor: pointer;
       transition: transform 110ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
     }
-    button:active { transform: scale(0.95); }
-    button.active { background: var(--accent-a); color: #091310; border-color: var(--accent-a); }
-    button.active-b { background: var(--accent-b); color: #fff; border-color: var(--accent-b); }
-    button.danger { color: #fda4af; border-color: #7f1d1d; background: #2b1419; }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px 6px; scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab { white-space: nowrap; padding: 8px 12px; border-radius: 999px; font-size: 13px; }
-    .section { margin: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .teams-setup { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .team-box h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
-    .team-box.a h3 { color: var(--accent-a); }
-    .team-box.b h3 { color: var(--accent-b); }
-    input[type="text"], select {
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    button.active {
+      background: var(--accent-a);
+      color: #091310;
+      border-color: var(--accent-a);
+    }
+
+    button.active-b {
+      background: var(--accent-b);
+      color: #fff;
+      border-color: var(--accent-b);
+    }
+
+    button.danger {
+      color: #fda4af;
+      border-color: #7f1d1d;
+      background: #2b1419;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 14px 6px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      white-space: nowrap;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .section {
+      margin: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .teams-setup {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .team-box h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .team-box.a h3 {
+      color: var(--accent-a);
+    }
+
+    .team-box.b h3 {
+      color: var(--accent-b);
+    }
+
+    input[type="text"],
+    select {
       width: 100%;
       background: var(--bg);
       color: var(--text);
@@ -70,13 +153,49 @@
       font-size: 13px;
       margin-bottom: 6px;
     }
-    .pattern-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
-    .team-block { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
-    .team-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .team-title { font-weight: 700; font-size: 14px; }
-    .team-title.a { color: var(--accent-a); }
-    .team-title.b { color: var(--accent-b); }
-    .team-round-score { font-size: 13px; color: var(--muted); }
+
+    .pattern-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .team-block {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .team-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .team-title.a {
+      color: var(--accent-a);
+    }
+
+    .team-title.b {
+      color: var(--accent-b);
+    }
+
+    .team-round-score {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .scroll-row {
       display: flex;
       gap: 10px;
@@ -85,44 +204,236 @@
       padding-bottom: 8px;
       scroll-snap-type: x proximity;
     }
-    .pattern-card { flex: 0 0 164px; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; scroll-snap-align: start; }
-    .pattern-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; color: var(--muted); }
-    .mc-chip { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font-size: 11px; font-weight: 700; max-width: 108px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
-    .score-btn { padding: 7px 0; font-size: 12px; text-align: center; background: var(--bg); }
-    .score-btn.selected-a { background: var(--accent-a); color: #091310; border-color: var(--accent-a); }
-    .score-btn.selected-b { background: var(--accent-b); color: #fff; border-color: var(--accent-b); }
-    .resp-btn { width: 100%; padding: 6px; font-size: 12px; background: var(--bg); }
-    .resp-btn.on { background: var(--warn); color: #1f1600; border-color: var(--warn); }
-    .extras-box { margin-top: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: grid; gap: 8px; }
-    .extra-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .extra-label { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 58px; }
-    .extra-btns { display: flex; gap: 4px; flex: 1; }
-    .extra-btns button { flex: 1; padding: 5px 0; font-size: 12px; }
-    .surv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-    .surv-mc-list { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .surv-mc-pill { font-size: 12px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); }
-    .surv-mc-pill.elim { opacity: 0.45; text-decoration: line-through; border-color: #7f1d1d; color: #fda4af; }
-    .surv-close-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
-    .surv-history-item { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; background: var(--card-2); border-radius: 8px; font-size: 12px; margin-top: 6px; }
-    .footer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); padding: 10px 14px; z-index: 30; }
-    .scoreboard { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .sb-team { font-size: 18px; font-weight: 800; }
-    .sb-team.a { color: var(--accent-a); }
-    .sb-team.b { color: var(--accent-b); }
-    .sb-center { text-align: center; font-size: 12px; color: var(--muted); flex: 1; }
-    .sb-mvp { font-size: 12px; color: var(--warn); font-weight: 700; margin-top: 2px; }
-    .hidden { display: none; }
-    .mvp-list { display: grid; gap: 6px; margin-top: 8px; }
-    .mvp-item { display: flex; justify-content: space-between; padding: 7px 10px; background: var(--card-2); border-radius: 8px; font-size: 13px; }
+
+    .pattern-card {
+      flex: 0 0 164px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      scroll-snap-align: start;
+    }
+
+    .pattern-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mc-chip {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      max-width: 108px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .score-btn {
+      padding: 7px 0;
+      font-size: 12px;
+      text-align: center;
+      background: var(--bg);
+    }
+
+    .score-btn.selected-a {
+      background: var(--accent-a);
+      color: #091310;
+      border-color: var(--accent-a);
+    }
+
+    .score-btn.selected-b {
+      background: var(--accent-b);
+      color: #fff;
+      border-color: var(--accent-b);
+    }
+
+    .resp-btn {
+      width: 100%;
+      padding: 6px;
+      font-size: 12px;
+      background: var(--bg);
+    }
+
+    .resp-btn.on {
+      background: var(--warn);
+      color: #1f1600;
+      border-color: var(--warn);
+    }
+
+    .extras-box {
+      margin-top: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .extra-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .extra-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 58px;
+    }
+
+    .extra-btns {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .extra-btns button {
+      flex: 1;
+      padding: 5px 0;
+      font-size: 12px;
+    }
+
+    .surv-mc-list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .surv-mc-pill {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .surv-mc-pill.elim {
+      opacity: 0.45;
+      text-decoration: line-through;
+      border-color: #7f1d1d;
+      color: #fda4af;
+    }
+
+    .surv-close-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    .surv-history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--card-2);
+      border-radius: 8px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 30;
+    }
+
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sb-team {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .sb-team.a {
+      color: var(--accent-a);
+    }
+
+    .sb-team.b {
+      color: var(--accent-b);
+    }
+
+    .sb-center {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .sb-mvp {
+      font-size: 12px;
+      color: var(--warn);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .mvp-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .mvp-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: var(--card-2);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
     @keyframes scorePop {
       0% { transform: scale(1); }
       45% { transform: scale(1.08); }
       100% { transform: scale(1); }
     }
-    .score-pop { animation: scorePop 180ms ease-out; }
+
+    .score-pop {
+      animation: scorePop 180ms ease-out;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      button, .score-pop { transition: none; animation: none; }
+      button,
+      .score-pop {
+        transition: none;
+        animation: none;
+      }
     }
   </style>
 </head>
@@ -160,7 +471,9 @@
   <main id="round-container"></main>
 
   <section class="section">
-    <div id="ranking-title" style="font-size:13px; font-weight:700; color:var(--warn);">Ranking MVP (patrones + respuestas)</div>
+    <div id="ranking-title" style="font-size:13px; font-weight:700; color:var(--warn);">
+      Ranking MVP (patrones + respuestas)
+    </div>
     <div class="mvp-list" id="mvp-list"></div>
   </section>
 
@@ -176,26 +489,49 @@
   </footer>
 
   <script>
-    const ROUNDS_CONFIG = [
-      { id: 'tematicas', name: 'Temáticas', patterns: 4 },
-      { id: 'min1', name: 'Minuto 1', patterns: 6 },
-      { id: 'min2', name: 'Minuto 2', patterns: 6 },
-      { id: '4x4', name: '4x4', patterns: 6 }
-    ];
+    const FORMAT_ROUNDS = {
+      1: [
+        { id: 'r1_1v1', name: 'Temática ida/vuelta', patterns: 4 },
+        { id: 'r2_1v1', name: 'Libre 4x4', patterns: 5 },
+        { id: 'rep_1v1', name: 'Réplica 4x4 (1vs1)', patterns: 5 },
+        { id: 'extra_8x8', name: '8x8 extra', patterns: 8 }
+      ],
+      2: [
+        { id: 'r1_2v2', name: 'Minuto libre c/u', patterns: 4 },
+        { id: 'r2_2v2', name: '4x4 relevo', patterns: 6 },
+        { id: 'rep_2v2', name: 'Réplica 4x4 (1vs1)', patterns: 5 },
+        { id: 'extra_8x8', name: '8x8 extra', patterns: 8 }
+      ],
+      3: [
+        { id: 'r1_3v3', name: 'Minuto grupal ida/vuelta', patterns: 6 },
+        { id: 'r2_3v3', name: '4x4 por turnos', patterns: 6 },
+        { id: 'rep_3v3', name: 'Réplica 4x4 (1vs1)', patterns: 5 },
+        { id: 'extra_8x8', name: '8x8 extra', patterns: 8 }
+      ]
+    };
+
     const BASE_SCORES = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4];
     const EXTRA_SCORES = [0, 0.5, 1, 1.5, 2];
-    const STORAGE_KEY = 'vfa_planilla_v1';
+    const STORAGE_KEY = 'vfa_planilla_v2';
 
     let lastTotalsKey = '';
     let state = loadState();
-    let activeRoundId = ROUNDS_CONFIG[0].id;
+    let activeRoundId = getRoundsForFormat(state.format)[0].id;
+
+    function getRoundsForFormat(fmt) {
+      return FORMAT_ROUNDS[fmt] || FORMAT_ROUNDS[2];
+    }
 
     function createEmptyRound(cfg, fmt) {
       const makeTeamRound = () => ({
         order: 1,
         flow: 0,
         tecnica: 0,
-        patterns: Array.from({ length: cfg.patterns }, (_, i) => ({ mcIdx: i % fmt, score: 0, resp: false }))
+        patterns: Array.from({ length: cfg.patterns }, (_, i) => ({
+          mcIdx: i % fmt,
+          score: 0,
+          resp: false
+        }))
       });
       return { a: makeTeamRound(), b: makeTeamRound() };
     }
@@ -215,18 +551,26 @@
       };
     }
 
-    function createDefaultState(fmt = 2) {
-      const rounds = {};
-      ROUNDS_CONFIG.forEach(cfg => {
-        rounds[cfg.id] = createEmptyRound(cfg, fmt);
+    function ensureFormatRounds(s, fmt) {
+      s.roundsByFmt = s.roundsByFmt || {};
+      s.roundsByFmt[fmt] = s.roundsByFmt[fmt] || {};
+      getRoundsForFormat(fmt).forEach(cfg => {
+        if (!s.roundsByFmt[fmt][cfg.id]) {
+          s.roundsByFmt[fmt][cfg.id] = createEmptyRound(cfg, fmt);
+        }
       });
-      return {
+    }
+
+    function createDefaultState(fmt = 2) {
+      const s = {
         mode: 'standard',
         format: fmt,
         names: { a: ['A1', 'A2', 'A3'], b: ['B1', 'B2', 'B3'] },
-        rounds,
+        roundsByFmt: {},
         survival: createDefaultSurvival()
       };
+      [1, 2, 3].forEach(f => ensureFormatRounds(s, f));
+      return s;
     }
 
     function loadState() {
@@ -235,14 +579,10 @@
         if (!raw) return createDefaultState(2);
         const parsed = JSON.parse(raw);
         const def = createDefaultState(parsed.format || 2);
-        parsed.mode = parsed.mode || 'standard';
+        parsed.mode = parsed.mode === 'survival' ? 'survival' : 'standard';
+        parsed.format = [1, 2, 3].includes(parsed.format) ? parsed.format : 2;
         parsed.names = parsed.names || def.names;
-        parsed.rounds = parsed.rounds || {};
-        ROUNDS_CONFIG.forEach(cfg => {
-          if (!parsed.rounds[cfg.id]) {
-            parsed.rounds[cfg.id] = createEmptyRound(cfg, parsed.format || 2);
-          }
-        });
+        [1, 2, 3].forEach(f => ensureFormatRounds(parsed, f));
         parsed.survival = Object.assign(createDefaultSurvival(), parsed.survival || {});
         parsed.survival.eliminated = Object.assign({ a: [], b: [] }, parsed.survival.eliminated || {});
         parsed.survival.current = Object.assign({ a: 0, b: 0 }, parsed.survival.current || {});
@@ -295,14 +635,10 @@
     function setFormat(fmt) {
       state.mode = 'standard';
       state.format = fmt;
-      ROUNDS_CONFIG.forEach(cfg => {
-        ['a', 'b'].forEach(team => {
-          const r = state.rounds[cfg.id][team];
-          r.patterns.forEach((p, idx) => {
-            p.mcIdx = Math.floor(idx / (r.order || 1)) % fmt;
-          });
-        });
-      });
+      const rounds = getRoundsForFormat(fmt);
+      if (!rounds.some(r => r.id === activeRoundId)) {
+        activeRoundId = rounds[0].id;
+      }
       saveState();
       render();
     }
@@ -314,8 +650,12 @@
       render();
     }
 
+    function getCurrentRound(roundId, team) {
+      return state.roundsByFmt[state.format][roundId][team];
+    }
+
     function applyOrder(roundId, team, blockSize) {
-      const r = state.rounds[roundId][team];
+      const r = getCurrentRound(roundId, team);
       r.order = blockSize;
       r.patterns.forEach((p, idx) => {
         p.mcIdx = Math.floor(idx / blockSize) % state.format;
@@ -327,7 +667,7 @@
 
     function cycleMc(roundId, team, pIdx) {
       if (state.format === 1) return;
-      const p = state.rounds[roundId][team].patterns[pIdx];
+      const p = getCurrentRound(roundId, team).patterns[pIdx];
       p.mcIdx = (p.mcIdx + 1) % state.format;
       saveState();
       renderRound();
@@ -369,27 +709,27 @@
     }
 
     function setPatternScore(roundId, team, pIdx, val) {
-      state.rounds[roundId][team].patterns[pIdx].score = val;
+      getCurrentRound(roundId, team).patterns[pIdx].score = val;
       saveState();
       updateScoreButtons(roundId, team, pIdx, val);
-      updateRoundHeader(roundId, team, fmtNum(getTeamRoundTotal(state.rounds[roundId][team])));
+      updateRoundHeader(roundId, team, fmtNum(getTeamRoundTotal(getCurrentRound(roundId, team))));
       renderTotals();
     }
 
     function toggleResp(roundId, team, pIdx) {
-      const p = state.rounds[roundId][team].patterns[pIdx];
+      const p = getCurrentRound(roundId, team).patterns[pIdx];
       p.resp = !p.resp;
       saveState();
       updateRespButton(roundId, team, pIdx, p.resp);
-      updateRoundHeader(roundId, team, fmtNum(getTeamRoundTotal(state.rounds[roundId][team])));
+      updateRoundHeader(roundId, team, fmtNum(getTeamRoundTotal(getCurrentRound(roundId, team))));
       renderTotals();
     }
 
     function setExtra(roundId, team, field, val) {
-      state.rounds[roundId][team][field] = val;
+      getCurrentRound(roundId, team)[field] = val;
       saveState();
       updateExtraButtons(roundId, team, field, val);
-      updateRoundHeader(roundId, team, fmtNum(getTeamRoundTotal(state.rounds[roundId][team])));
+      updateRoundHeader(roundId, team, fmtNum(getTeamRoundTotal(getCurrentRound(roundId, team))));
       renderTotals();
     }
 
@@ -408,6 +748,7 @@
       state = createDefaultState(keepFmt);
       state.names = keepNames;
       state.mode = keepMode;
+      activeRoundId = getRoundsForFormat(keepFmt)[0].id;
       saveState();
       render();
     }
@@ -434,8 +775,11 @@
         el.innerHTML = `<button class="tab active">Supervivencia · 4x4 (6 entradas)</button>`;
         return;
       }
+      const rounds = getRoundsForFormat(state.format);
       el.innerHTML = '';
-      ROUNDS_CONFIG.forEach(cfg => {
+      rounds.forEach(cfg => {
+        const btn = document.createElement('button');
+        btn.className = 'tab' + (cfg.id === activeRoundId ? ' active' : '');      rounds.forEach(cfg => {
         const btn = document.createElement('button');
         btn.className = 'tab' + (cfg.id === activeRoundId ? ' active' : '');
         btn.textContent = `${cfg.name} (${cfg.patterns})`;
@@ -453,19 +797,20 @@
     }
 
     function renderTeamBlock(roundId, team) {
-      const tr = state.rounds[roundId][team];
+      const tr = getCurrentRound(roundId, team);
       const isA = team === 'a';
+      const isRep = roundId.startsWith('rep_');
       const label = isA ? 'Equipo A' : 'Equipo B';
       const roundTotal = getTeamRoundTotal(tr);
 
-      const orderButtons = state.format > 1 ? `
+      const orderButtons = !isRep && state.format > 1 ? `
         <div class="btn-row">
           ${[1, 2, 3].map(sz => `<button class="${tr.order === sz ? (isA ? 'active' : 'active-b') : ''}" onclick="applyOrder('${roundId}','${team}',${sz})">${sz}y${sz}</button>`).join('')}
         </div>
       ` : '';
 
       const cards = tr.patterns.map((p, idx) => {
-        const mcName = state.names[team][p.mcIdx] || `${team.toUpperCase()}${p.mcIdx + 1}`;
+        const mcName = isRep ? `Rep. ${label}` : (state.names[team][p.mcIdx] || `${team.toUpperCase()}${p.mcIdx + 1}`);
         const scoreButtons = BASE_SCORES.map(v => {
           const sel = p.score === v ? (isA ? 'selected-a' : 'selected-b') : '';
           return `<button class="score-btn ${sel}" data-score-btn="${v}" onclick="setPatternScore('${roundId}','${team}',${idx},${v})">${fmtNum(v)}</button>`;
@@ -491,4 +836,424 @@
             ${EXTRA_SCORES.map(v => {
               const sel = tr[field] === v ? (isA ? 'active' : 'active-b') : '';
               return `<button class="${sel}" data-extra-val="${v}" onclick="setExtra('${roundId}','${team}','${field}',${v})">${fmtNum(v)}</button>`;
-            }).join(''
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="team-block">
+          <div class="team-header">
+            <div class="team-title ${team}">${label}</div>
+            <div class="team-round-score">Ronda: <b data-round-total="${roundId}-${team}">${fmtNum(roundTotal)}</b></div>
+          </div>
+          ${orderButtons ? `<div class="pattern-controls"><span>Reparto automático:</span>${orderButtons}</div>` : ''}
+          <div class="scroll-row" data-scroll="${roundId}-${team}">${cards}</div>
+          <div class="extras-box">
+            ${renderExtraRow('flow', 'Flow')}
+            ${renderExtraRow('tecnica', 'Técnica')}
+          </div>
+        </div>
+      `;
+    }
+
+    function getAvailableMcs(side) {
+      const elim = state.survival.eliminated[side] || [];
+      return [0, 1, 2].filter(i => !elim.includes(i));
+    }
+
+    function getSurvivalMatchTotals() {
+      const s = state.survival;
+      const ptsA = s.entriesA.reduce((acc, v) => acc + v, 0) + s.respA.filter(Boolean).length * 0.5;
+      const ptsB = s.entriesB.reduce((acc, v) => acc + v, 0) + s.respB.filter(Boolean).length * 0.5;
+      return { ptsA, ptsB };
+    }
+
+    function setSurvivalMc(side, idx) {
+      if (state.survival.eliminated[side].includes(idx)) return;
+      state.survival.current[side] = idx;
+      saveState();
+      renderRound();
+    }
+
+    function setSurvivalScore(side, idx, val) {
+      const s = state.survival;
+      if (side === 'a') s.entriesA[idx] = val;
+      else s.entriesB[idx] = val;
+      saveState();
+      updateScoreButtons('surv', side, idx, val);
+      const { ptsA, ptsB } = getSurvivalMatchTotals();
+      updateRoundHeader('surv', 'a', fmtNum(ptsA));
+      updateRoundHeader('surv', 'b', fmtNum(ptsB));
+      renderTotals();
+    }
+
+    function toggleSurvivalResp(side, idx) {
+      const s = state.survival;
+      if (side === 'a') s.respA[idx] = !s.respA[idx];
+      else s.respB[idx] = !s.respB[idx];
+      saveState();
+      updateRespButton('surv', side, idx, side === 'a' ? s.respA[idx] : s.respB[idx]);
+      const { ptsA, ptsB } = getSurvivalMatchTotals();
+      updateRoundHeader('surv', 'a', fmtNum(ptsA));
+      updateRoundHeader('surv', 'b', fmtNum(ptsB));
+      renderTotals();
+    }
+
+    function setSurvivalChoice(side, type, val) {
+      const s = state.survival;
+      if (type === 'keep') {
+        s.keepWinner[side] = val;
+        if (val) s.nextMc[side] = null;
+      } else {
+        s.keepWinner[side] = false;
+        s.nextMc[side] = val === '' ? null : Number(val);
+      }
+      saveState();
+    }
+
+    function closeSurvivalMatchup(forcedWinner = null) {
+      const s = state.survival;
+      const { ptsA, ptsB } = getSurvivalMatchTotals();
+      let winner = forcedWinner;
+      if (!winner) {
+        if (ptsA === ptsB) {
+          alert('Empate en las 6 entradas. Elegí ganador por decisión del jurado.');
+          return;
+        }
+        winner = ptsA > ptsB ? 'a' : 'b';
+      }
+
+      const loser = winner === 'a' ? 'b' : 'a';
+      const loserIdx = s.current[loser];
+      if (!s.eliminated[loser].includes(loserIdx)) {
+        s.eliminated[loser].push(loserIdx);
+      }
+
+      s.streak[winner] = (s.streak[winner] || 0) + 1;
+      s.streak[loser] = 0;
+
+      s.history.push({
+        id: s.history.length + 1,
+        aMc: s.current.a,
+        bMc: s.current.b,
+        ptsA,
+        ptsB,
+        winner,
+        performances: [
+          { side: 'a', mcIndex: s.current.a, pts: ptsA },
+          { side: 'b', mcIndex: s.current.b, pts: ptsB }
+        ]
+      });
+
+      s.entriesA = Array(6).fill(0);
+      s.entriesB = Array(6).fill(0);
+      s.respA = Array(6).fill(false);
+      s.respB = Array(6).fill(false);
+
+      const availWinner = getAvailableMcs(winner);
+      const availLoser = getAvailableMcs(loser);
+
+      if (availLoser.length) {
+        const chosenLoser = s.nextMc[loser] != null && availLoser.includes(s.nextMc[loser])
+          ? s.nextMc[loser]
+          : availLoser[0];
+        s.current[loser] = chosenLoser;
+      }
+
+      if (availWinner.length) {
+        const keep = s.keepWinner[winner];
+        if (!keep && s.nextMc[winner] != null && availWinner.includes(s.nextMc[winner])) {
+          s.current[winner] = s.nextMc[winner];
+        } else if (!availWinner.includes(s.current[winner])) {
+          s.current[winner] = availWinner[0];
+        }
+      }
+
+      s.nextMc = { a: null, b: null };
+      saveState();
+      renderRound();
+      renderTotals();
+    }
+
+    function resetSurvivalRound() {
+      if (!confirm('¿Reiniciar la ronda de Supervivencia?')) return;
+      state.survival = createDefaultSurvival();
+      saveState();
+      renderRound();
+      renderTotals();
+    }
+
+    function renderSurvivalSide(side) {
+      const s = state.survival;
+      const isA = side === 'a';
+      const entries = isA ? s.entriesA : s.entriesB;
+      const resps = isA ? s.respA : s.respB;
+      const activeIdx = s.current[side];
+      const mcName = state.names[side][activeIdx] || `${side.toUpperCase()}${activeIdx + 1}`;
+      const { ptsA, ptsB } = getSurvivalMatchTotals();
+      const totalSide = isA ? ptsA : ptsB;
+      const avail = getAvailableMcs(side);
+
+      const pills = [0, 1, 2].map(i => {
+        const elim = s.eliminated[side].includes(i);
+        const isCurr = i === activeIdx && !elim;
+        const name = state.names[side][i] || `${side.toUpperCase()}${i + 1}`;
+        return `<button class="surv-mc-pill ${elim ? 'elim' : ''} ${isCurr ? (isA ? 'active' : 'active-b') : ''}" ${elim ? 'disabled' : ''} onclick="setSurvivalMc('${side}',${i})">${name}</button>`;
+      }).join('');
+
+      const cards = entries.map((val, idx) => {
+        const scoreBtns = BASE_SCORES.map(v => {
+          const sel = val === v ? (isA ? 'selected-a' : 'selected-b') : '';
+          return `<button class="score-btn ${sel}" data-score-btn="${v}" onclick="setSurvivalScore('${side}',${idx},${v})">${fmtNum(v)}</button>`;
+        }).join('');
+        return `
+          <div class="pattern-card" data-card="surv-${side}-${idx}">
+            <div class="pattern-top">
+              <span>E${idx + 1}</span>
+              <span class="mc-chip">${mcName}</span>
+            </div>
+            <div class="score-grid">${scoreBtns}</div>
+            <button class="resp-btn ${resps[idx] ? 'on' : ''}" data-resp="surv-${side}-${idx}" onclick="toggleSurvivalResp('${side}',${idx})">
+              ${resps[idx] ? 'Respuesta (+0.5) ✓' : 'Respuesta (+0.5)'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const options = avail.map(i => `<option value="${i}">${state.names[side][i] || `${side.toUpperCase()}${i + 1}`}</option>`).join('');
+
+      return `
+        <div class="team-block">
+          <div class="team-header">
+            <div class="team-title ${side}">${isA ? 'Equipo A' : 'Equipo B'} · ${mcName}</div>
+            <div class="team-round-score">Cruce: <b data-round-total="surv-${side}">${fmtNum(totalSide)}</b></div>
+          </div>
+          <div class="surv-mc-list">${pills}</div>
+          <div class="scroll-row" data-scroll="surv-${side}" style="margin-top:8px;">${cards}</div>
+          <div class="extras-box">
+            <div class="extra-row">
+              <div class="extra-label">Post-cruce</div>
+              <div class="btn-row">
+                <button class="${s.keepWinner[side] ? (isA ? 'active' : 'active-b') : ''}" onclick="setSurvivalChoice('${side}','keep',true)">Mantener</button>
+                <button class="${!s.keepWinner[side] ? (isA ? 'active' : 'active-b') : ''}" onclick="setSurvivalChoice('${side}','keep',false)">Rotar</button>
+              </div>
+            </div>
+            <select onchange="setSurvivalChoice('${side}','next',this.value)">
+              <option value="">Siguiente MC si entra/rota...</option>
+              ${options}
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSurvivalRound() {
+      const s = state.survival;
+      const availA = getAvailableMcs('a');
+      const availB = getAvailableMcs('b');
+      const winnerBanner = !availA.length
+        ? `<div class="section" style="border-color:var(--accent-b); color:var(--accent-b); font-weight:800;">¡Equipo B gana la Supervivencia!</div>`
+        : !availB.length
+        ? `<div class="section" style="border-color:var(--accent-a); color:var(--accent-a); font-weight:800;">¡Equipo A gana la Supervivencia!</div>`
+        : '';
+
+      const histHtml = s.history.slice().reverse().map(h => {
+        const nameA = state.names.a[h.aMc] || `A${h.aMc + 1}`;
+        const nameB = state.names.b[h.bMc] || `B${h.bMc + 1}`;
+        const winLabel = h.winner === 'a' ? nameA : nameB;
+        return `<div class="surv-history-item"><span>#${h.id} ${nameA} (${fmtNum(h.ptsA)}) vs ${nameB} (${fmtNum(h.ptsB)})</span><b>Ganó ${winLabel}</b></div>`;
+      }).join('');
+
+      return `
+        ${winnerBanner}
+        <section class="section">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:15px; font-weight:800;">Supervivencia 3vs3 · 1vs1 (6 entradas)</div>
+              <div style="font-size:12px; color:var(--muted);">El perdedor queda eliminado. Gana "Mejor batalla" el récord individual más alto.</div>
+            </div>
+            <button class="danger" onclick="resetSurvivalRound()">Reset ronda</button>
+          </div>
+          ${renderSurvivalSide('a')}
+          ${renderSurvivalSide('b')}
+          <div class="surv-close-box">
+            <div class="btn-row">
+              <button class="active" style="flex:1;" onclick="closeSurvivalMatchup()">Cerrar cruce</button>
+              <button style="flex:1;" onclick="closeSurvivalMatchup('a')">Jurado: Ganó A</button>
+              <button style="flex:1;" onclick="closeSurvivalMatchup('b')">Jurado: Ganó B</button>
+            </div>
+          </div>
+          <div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--muted);">Historial de cruces</div>
+          <div>${histHtml || '<div style="font-size:12px; color:var(--muted); margin-top:4px;">Sin cruces cerrados todavía.</div>'}</div>
+        </section>
+      `;
+    }
+
+    function renderRound() {
+      const saved = captureScrollPositions();
+      const container = document.getElementById('round-container');
+      if (state.mode === 'survival') {
+        container.innerHTML = renderSurvivalRound();
+        restoreScrollPositions(saved);
+        return;
+      }
+      const rounds = getRoundsForFormat(state.format);
+      const cfg = rounds.find(r => r.id === activeRoundId) || rounds[0];
+      activeRoundId = cfg.id;
+      const hint = cfg.id.startsWith('rep_')
+        ? 'Réplica 1vs1 en 4x4 (5 entradas). Mandá un representante por equipo.'
+        : 'Deslizá horizontalmente para votar cada casilla. Tocá el nombre arriba si cambian el orden.';
+      container.innerHTML = `
+        <section class="section">
+          <div style="font-size:15px; font-weight:800; margin-bottom:2px;">${cfg.name} — ${cfg.patterns} entradas</div>
+          <div style="font-size:12px; color:var(--muted);">${hint}</div>
+          ${renderTeamBlock(cfg.id, 'a')}
+          ${renderTeamBlock(cfg.id, 'b')}
+        </section>
+      `;
+      restoreScrollPositions(saved);
+    }
+
+    function getBestSurvivalPerformance(history = []) {
+      let best = null;
+      for (const match of history) {
+        const list = match.performances || [
+          { side: 'a', mcIndex: match.aMc, pts: match.ptsA || 0 },
+          { side: 'b', mcIndex: match.bMc, pts: match.ptsB || 0 }
+        ];
+        for (const perf of list) {
+          if (!best || perf.pts > best.pts) best = { ...perf, matchId: match.id };
+        }
+      }
+      return best;
+    }
+
+    function renderTotals() {
+      const totalAEl = document.getElementById('total-a');
+      const totalBEl = document.getElementById('total-b');
+      const mvpBadgeEl = document.getElementById('mvp-badge');
+      const statusEl = document.getElementById('status-diff');
+      const titleEl = document.getElementById('ranking-title');
+      const listEl = document.getElementById('mvp-list');
+
+      if (state.mode === 'survival') {
+        const { ptsA, ptsB } = getSurvivalMatchTotals();
+        const histA = state.survival.history.reduce((acc, h) => acc + (h.ptsA || 0), 0);
+        const histB = state.survival.history.reduce((acc, h) => acc + (h.ptsB || 0), 0);
+        const sumA = histA + ptsA;
+        const sumB = histB + ptsB;
+
+        totalAEl.textContent = fmtNum(sumA);
+        totalBEl.textContent = fmtNum(sumB);
+        const diff = sumA - sumB;
+        statusEl.textContent = diff === 0 ? 'Empate' : diff > 0 ? `Ventaja Equipo A (+${fmtNum(diff)})` : `Ventaja Equipo B (+${fmtNum(Math.abs(diff))})`;
+
+        titleEl.textContent = 'Mejor batalla (récord individual por cruce)';
+        const best = getBestSurvivalPerformance(state.survival.history);
+        if (best) {
+          const mcName = state.names[best.side][best.mcIndex] || `${best.side.toUpperCase()}${best.mcIndex + 1}`;
+          mvpBadgeEl.textContent = `Mejor batalla: ${mcName} (${fmtNum(best.pts)})`;
+        } else {
+          mvpBadgeEl.textContent = 'Mejor batalla: -';
+        }
+
+        const perfs = [];
+        state.survival.history.forEach(h => {
+          const list = h.performances || [
+            { side: 'a', mcIndex: h.aMc, pts: h.ptsA || 0 },
+            { side: 'b', mcIndex: h.bMc, pts: h.ptsB || 0 }
+          ];
+          list.forEach(p => {
+            const name = state.names[p.side][p.mcIndex] || `${p.side.toUpperCase()}${p.mcIndex + 1}`;
+            perfs.push({ side: p.side, label: `${name} · Cruce #${h.id}`, pts: p.pts });
+          });
+        });
+        perfs.sort((x, y) => y.pts - x.pts);
+
+        listEl.innerHTML = perfs.length
+          ? perfs.map(item => `
+              <div class="mvp-item">
+                <span style="color:${item.side === 'a' ? 'var(--accent-a)' : 'var(--accent-b)'}; font-weight:700;">${item.label}</span>
+                <span><b>${fmtNum(item.pts)}</b> pts</span>
+              </div>
+            `).join('')
+          : '<div class="mvp-item"><span>Cerrá un cruce para registrar récords.</span><span>-</span></div>';
+
+        const key = `surv:${sumA}:${sumB}:${best ? best.pts : 0}`;
+        if (key !== lastTotalsKey) {
+          lastTotalsKey = key;
+          triggerPop(totalAEl);
+          triggerPop(totalBEl);
+          triggerPop(mvpBadgeEl);
+        }
+        return;
+      }
+
+      let totalA = 0;
+      let totalB = 0;
+      const mcTotals = [];
+      ['a', 'b'].forEach(team => {
+        for (let i = 0; i < state.format; i++) {
+          mcTotals.push({ team, name: state.names[team][i] || `${team.toUpperCase()}${i + 1}`, pts: 0 });
+        }
+      });
+
+      const rounds = getRoundsForFormat(state.format);
+      rounds.forEach(cfg => {
+        const pair = state.roundsByFmt[state.format][cfg.id];
+        totalA += getTeamRoundTotal(pair.a);
+        totalB += getTeamRoundTotal(pair.b);
+        if (!cfg.id.startsWith('rep_')) {
+          ['a', 'b'].forEach(team => {
+            const tr = pair[team];
+            tr.patterns.forEach(p => {
+              const idx = (team === 'a' ? 0 : state.format) + p.mcIdx;
+              if (mcTotals[idx]) mcTotals[idx].pts += p.score + (p.resp ? 0.5 : 0);
+            });
+          });
+        }
+      });
+
+      totalAEl.textContent = fmtNum(totalA);
+      totalBEl.textContent = fmtNum(totalB);
+      const diff = totalA - totalB;
+      statusEl.textContent = diff === 0 ? 'Empate' : diff > 0 ? `Ventaja Equipo A (+${fmtNum(diff)})` : `Ventaja Equipo B (+${fmtNum(Math.abs(diff))})`;
+
+      titleEl.textContent = 'Ranking MVP (patrones + respuestas)';
+      mcTotals.sort((x, y) => y.pts - x.pts);
+      const top = mcTotals[0];
+      mvpBadgeEl.textContent = top && top.pts > 0 ? `MVP: ${top.name} (${fmtNum(top.pts)})` : 'MVP: -';
+
+      listEl.innerHTML = mcTotals.map(m => `
+        <div class="mvp-item">
+          <span style="color:${m.team === 'a' ? 'var(--accent-a)' : 'var(--accent-b)'}; font-weight:700;">${m.name}</span>
+          <span><b>${fmtNum(m.pts)}</b> pts</span>
+        </div>
+      `).join('');
+
+      const key = `std:${state.format}:${totalA}:${totalB}:${top ? top.pts : 0}`;
+      if (key !== lastTotalsKey) {
+        lastTotalsKey = key;
+        triggerPop(totalAEl);
+        triggerPop(totalBEl);
+        triggerPop(mvpBadgeEl);
+      }
+    }
+
+    function render() {
+      const isSurv = state.mode === 'survival';
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`fmt-${n}`).className = !isSurv && state.format === n ? 'active' : '';
+      });
+      document.getElementById('fmt-survival').className = isSurv ? 'active' : '';
+      renderNames();
+      renderTabs();
+      renderRound();
+      renderTotals();
+    }
+
+    render();
+  </script>
+</body>
+</html>
