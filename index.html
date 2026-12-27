@@ -34,13 +34,7 @@
       top: 0;
       z-index: 20;
     }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     h1 { font-size: 16px; margin: 0; letter-spacing: 0.2px; }
     .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
     button {
@@ -52,57 +46,21 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 110ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
     }
-    button:active { transform: scale(0.97); }
-    button.active {
-      background: var(--accent-a);
-      color: #091310;
-      border-color: var(--accent-a);
-    }
-    button.active-b {
-      background: var(--accent-b);
-      color: #fff;
-      border-color: var(--accent-b);
-    }
-    button.danger {
-      color: #fda4af;
-      border-color: #7f1d1d;
-      background: #2b1419;
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 10px 14px 6px;
-      scrollbar-width: none;
-    }
+    button:active { transform: scale(0.95); }
+    button.active { background: var(--accent-a); color: #091310; border-color: var(--accent-a); }
+    button.active-b { background: var(--accent-b); color: #fff; border-color: var(--accent-b); }
+    button.danger { color: #fda4af; border-color: #7f1d1d; background: #2b1419; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px 6px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      white-space: nowrap;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-    }
-    .section {
-      margin: 10px 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .teams-setup {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .team-box h3 {
-      margin: 0 0 6px;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .tab { white-space: nowrap; padding: 8px 12px; border-radius: 999px; font-size: 13px; }
+    .section { margin: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .teams-setup { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .team-box h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
     .team-box.a h3 { color: var(--accent-a); }
     .team-box.b h3 { color: var(--accent-b); }
-    input[type="text"] {
+    input[type="text"], select {
       width: 100%;
       background: var(--bg);
       color: var(--text);
@@ -112,27 +70,9 @@
       font-size: 13px;
       margin-bottom: 6px;
     }
-    .pattern-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .team-block {
-      margin-top: 10px;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-    .team-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
+    .pattern-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+    .team-block { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .team-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .team-title { font-weight: 700; font-size: 14px; }
     .team-title.a { color: var(--accent-a); }
     .team-title.b { color: var(--accent-b); }
@@ -141,106 +81,32 @@
       display: flex;
       gap: 10px;
       overflow-x: auto;
+      overflow-anchor: none;
       padding-bottom: 8px;
       scroll-snap-type: x proximity;
     }
-    .pattern-card {
-      flex: 0 0 164px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      scroll-snap-align: start;
-    }
-    .pattern-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .mc-chip {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 6px;
-      font-size: 11px;
-      font-weight: 700;
-      max-width: 108px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .score-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      margin-bottom: 6px;
-    }
-    .score-btn {
-      padding: 7px 0;
-      font-size: 12px;
-      text-align: center;
-      background: var(--bg);
-    }
-    .score-btn.selected-a {
-      background: var(--accent-a);
-      color: #091310;
-      border-color: var(--accent-a);
-    }
-    .score-btn.selected-b {
-      background: var(--accent-b);
-      color: #fff;
-      border-color: var(--accent-b);
-    }
-    .resp-btn {
-      width: 100%;
-      padding: 6px;
-      font-size: 12px;
-      background: var(--bg);
-    }
-    .resp-btn.on {
-      background: var(--warn);
-      color: #1f1600;
-      border-color: var(--warn);
-    }
-    .extras-box {
-      margin-top: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      display: grid;
-      gap: 8px;
-    }
-    .extra-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .pattern-card { flex: 0 0 164px; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; scroll-snap-align: start; }
+    .pattern-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; color: var(--muted); }
+    .mc-chip { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font-size: 11px; font-weight: 700; max-width: 108px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+    .score-btn { padding: 7px 0; font-size: 12px; text-align: center; background: var(--bg); }
+    .score-btn.selected-a { background: var(--accent-a); color: #091310; border-color: var(--accent-a); }
+    .score-btn.selected-b { background: var(--accent-b); color: #fff; border-color: var(--accent-b); }
+    .resp-btn { width: 100%; padding: 6px; font-size: 12px; background: var(--bg); }
+    .resp-btn.on { background: var(--warn); color: #1f1600; border-color: var(--warn); }
+    .extras-box { margin-top: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: grid; gap: 8px; }
+    .extra-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .extra-label { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 58px; }
     .extra-btns { display: flex; gap: 4px; flex: 1; }
     .extra-btns button { flex: 1; padding: 5px 0; font-size: 12px; }
-    .footer-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      z-index: 30;
-    }
-    .scoreboard {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .surv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .surv-mc-list { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .surv-mc-pill { font-size: 12px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); }
+    .surv-mc-pill.elim { opacity: 0.45; text-decoration: line-through; border-color: #7f1d1d; color: #fda4af; }
+    .surv-close-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
+    .surv-history-item { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; background: var(--card-2); border-radius: 8px; font-size: 12px; margin-top: 6px; }
+    .footer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); padding: 10px 14px; z-index: 30; }
+    .scoreboard { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .sb-team { font-size: 18px; font-weight: 800; }
     .sb-team.a { color: var(--accent-a); }
     .sb-team.b { color: var(--accent-b); }
@@ -248,13 +114,15 @@
     .sb-mvp { font-size: 12px; color: var(--warn); font-weight: 700; margin-top: 2px; }
     .hidden { display: none; }
     .mvp-list { display: grid; gap: 6px; margin-top: 8px; }
-    .mvp-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 7px 10px;
-      background: var(--card-2);
-      border-radius: 8px;
-      font-size: 13px;
+    .mvp-item { display: flex; justify-content: space-between; padding: 7px 10px; background: var(--card-2); border-radius: 8px; font-size: 13px; }
+    @keyframes scorePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .score-pop { animation: scorePop 180ms ease-out; }
+    @media (prefers-reduced-motion: reduce) {
+      button, .score-pop { transition: none; animation: none; }
     }
   </style>
 </head>
@@ -271,6 +139,7 @@
       <button id="fmt-1" onclick="setFormat(1)">1vs1</button>
       <button id="fmt-2" onclick="setFormat(2)">2vs2</button>
       <button id="fmt-3" onclick="setFormat(3)">3vs3</button>
+      <button id="fmt-survival" onclick="setMode('survival')">Supervivencia</button>
     </div>
   </header>
 
@@ -288,11 +157,10 @@
   </section>
 
   <nav class="tabs" id="round-tabs"></nav>
-
   <main id="round-container"></main>
 
   <section class="section">
-    <div style="font-size:13px; font-weight:700; color:var(--warn);">Ranking MVP (patrones + respuestas)</div>
+    <div id="ranking-title" style="font-size:13px; font-weight:700; color:var(--warn);">Ranking MVP (patrones + respuestas)</div>
     <div class="mvp-list" id="mvp-list"></div>
   </section>
 
@@ -308,18 +176,17 @@
   </footer>
 
   <script>
-    // Configuración modular de rondas: fácil de ampliar cuando definas la liga
     const ROUNDS_CONFIG = [
       { id: 'tematicas', name: 'Temáticas', patterns: 4 },
       { id: 'min1', name: 'Minuto 1', patterns: 6 },
       { id: 'min2', name: 'Minuto 2', patterns: 6 },
       { id: '4x4', name: '4x4', patterns: 6 }
     ];
-
     const BASE_SCORES = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4];
     const EXTRA_SCORES = [0, 0.5, 1, 1.5, 2];
     const STORAGE_KEY = 'vfa_planilla_v1';
 
+    let lastTotalsKey = '';
     let state = loadState();
     let activeRoundId = ROUNDS_CONFIG[0].id;
 
@@ -328,13 +195,24 @@
         order: 1,
         flow: 0,
         tecnica: 0,
-        patterns: Array.from({ length: cfg.patterns }, (_, i) => ({
-          mcIdx: i % fmt,
-          score: 0,
-          resp: false
-        }))
+        patterns: Array.from({ length: cfg.patterns }, (_, i) => ({ mcIdx: i % fmt, score: 0, resp: false }))
       });
       return { a: makeTeamRound(), b: makeTeamRound() };
+    }
+
+    function createDefaultSurvival() {
+      return {
+        eliminated: { a: [], b: [] },
+        current: { a: 0, b: 0 },
+        streak: { a: 0, b: 0 },
+        entriesA: Array(6).fill(0),
+        entriesB: Array(6).fill(0),
+        respA: Array(6).fill(false),
+        respB: Array(6).fill(false),
+        keepWinner: { a: true, b: true },
+        nextMc: { a: null, b: null },
+        history: []
+      };
     }
 
     function createDefaultState(fmt = 2) {
@@ -343,12 +221,11 @@
         rounds[cfg.id] = createEmptyRound(cfg, fmt);
       });
       return {
+        mode: 'standard',
         format: fmt,
-        names: {
-          a: ['A1', 'A2', 'A3'],
-          b: ['B1', 'B2', 'B3']
-        },
-        rounds
+        names: { a: ['A1', 'A2', 'A3'], b: ['B1', 'B2', 'B3'] },
+        rounds,
+        survival: createDefaultSurvival()
       };
     }
 
@@ -357,11 +234,20 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState(2);
         const parsed = JSON.parse(raw);
+        const def = createDefaultState(parsed.format || 2);
+        parsed.mode = parsed.mode || 'standard';
+        parsed.names = parsed.names || def.names;
+        parsed.rounds = parsed.rounds || {};
         ROUNDS_CONFIG.forEach(cfg => {
           if (!parsed.rounds[cfg.id]) {
             parsed.rounds[cfg.id] = createEmptyRound(cfg, parsed.format || 2);
           }
         });
+        parsed.survival = Object.assign(createDefaultSurvival(), parsed.survival || {});
+        parsed.survival.eliminated = Object.assign({ a: [], b: [] }, parsed.survival.eliminated || {});
+        parsed.survival.current = Object.assign({ a: 0, b: 0 }, parsed.survival.current || {});
+        parsed.survival.keepWinner = Object.assign({ a: true, b: true }, parsed.survival.keepWinner || {});
+        parsed.survival.nextMc = Object.assign({ a: null, b: null }, parsed.survival.nextMc || {});
         return parsed;
       } catch (e) {
         return createDefaultState(2);
@@ -369,11 +255,37 @@
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function fmtNum(n) {
       return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
+
+    function triggerPop(el) {
+      if (!el) return;
+      el.classList.remove('score-pop');
+      void el.offsetWidth;
+      el.classList.add('score-pop');
+    }
+
+    function captureScrollPositions(root = document) {
+      const positions = new Map();
+      root.querySelectorAll('[data-scroll]').forEach(el => {
+        positions.set(el.dataset.scroll, el.scrollLeft);
+      });
+      return positions;
+    }
+
+    function restoreScrollPositions(positions, root = document) {
+      requestAnimationFrame(() => {
+        positions.forEach((left, key) => {
+          const el = root.querySelector(`[data-scroll="${key}"]`);
+          if (el) el.scrollLeft = left;
+        });
+      });
     }
 
     function toggleNames() {
@@ -381,6 +293,7 @@
     }
 
     function setFormat(fmt) {
+      state.mode = 'standard';
       state.format = fmt;
       ROUNDS_CONFIG.forEach(cfg => {
         ['a', 'b'].forEach(team => {
@@ -394,6 +307,13 @@
       render();
     }
 
+    function setMode(mode) {
+      state.mode = mode;
+      if (mode === 'survival') state.format = 3;
+      saveState();
+      render();
+    }
+
     function applyOrder(roundId, team, blockSize) {
       const r = state.rounds[roundId][team];
       r.order = blockSize;
@@ -401,7 +321,8 @@
         p.mcIdx = Math.floor(idx / blockSize) % state.format;
       });
       saveState();
-      render();
+      renderRound();
+      renderTotals();
     }
 
     function cycleMc(roundId, team, pIdx) {
@@ -409,26 +330,67 @@
       const p = state.rounds[roundId][team].patterns[pIdx];
       p.mcIdx = (p.mcIdx + 1) % state.format;
       saveState();
-      render();
+      renderRound();
+      renderTotals();
+    }
+
+    function updateScoreButtons(roundId, team, idx, activeValue) {
+      const isA = team === 'a';
+      const card = document.querySelector(`[data-card="${roundId}-${team}-${idx}"]`);
+      if (!card) return;
+      card.querySelectorAll('[data-score-btn]').forEach(btn => {
+        const val = Number(btn.dataset.scoreBtn);
+        btn.classList.remove('selected-a', 'selected-b');
+        if (val === activeValue) btn.classList.add(isA ? 'selected-a' : 'selected-b');
+      });
+    }
+
+    function updateRespButton(roundId, team, idx, isActive) {
+      const btn = document.querySelector(`[data-resp="${roundId}-${team}-${idx}"]`);
+      if (!btn) return;
+      btn.classList.toggle('on', Boolean(isActive));
+      btn.textContent = isActive ? 'Respuesta (+0.5) ✓' : 'Respuesta (+0.5)';
+    }
+
+    function updateExtraButtons(roundId, team, field, activeValue) {
+      const isA = team === 'a';
+      const wrap = document.querySelector(`[data-extra="${roundId}-${team}-${field}"]`);
+      if (!wrap) return;
+      wrap.querySelectorAll('[data-extra-val]').forEach(btn => {
+        const active = Number(btn.dataset.extraVal) === activeValue;
+        btn.classList.remove('active', 'active-b');
+        if (active) btn.classList.add(isA ? 'active' : 'active-b');
+      });
+    }
+
+    function updateRoundHeader(roundId, team, totalText) {
+      const el = document.querySelector(`[data-round-total="${roundId}-${team}"]`);
+      if (el) el.textContent = totalText;
     }
 
     function setPatternScore(roundId, team, pIdx, val) {
       state.rounds[roundId][team].patterns[pIdx].score = val;
       saveState();
-      render();
+      updateScoreButtons(roundId, team, pIdx, val);
+      updateRoundHeader(roundId, team, fmtNum(getTeamRoundTotal(state.rounds[roundId][team])));
+      renderTotals();
     }
 
     function toggleResp(roundId, team, pIdx) {
       const p = state.rounds[roundId][team].patterns[pIdx];
       p.resp = !p.resp;
       saveState();
-      render();
+      updateRespButton(roundId, team, pIdx, p.resp);
+      updateRoundHeader(roundId, team, fmtNum(getTeamRoundTotal(state.rounds[roundId][team])));
+      renderTotals();
     }
 
     function setExtra(roundId, team, field, val) {
       state.rounds[roundId][team][field] = val;
       saveState();
-      render();
+      updateExtraButtons(roundId, team, field, val);
+      updateRoundHeader(roundId, team, fmtNum(getTeamRoundTotal(state.rounds[roundId][team])));
+      renderTotals();
     }
 
     function updateName(team, idx, val) {
@@ -442,17 +404,20 @@
       if (!confirm('¿Reiniciar todos los puntajes?')) return;
       const keepNames = state.names;
       const keepFmt = state.format;
+      const keepMode = state.mode;
       state = createDefaultState(keepFmt);
       state.names = keepNames;
+      state.mode = keepMode;
       saveState();
       render();
     }
 
     function renderNames() {
+      const count = state.mode === 'survival' ? 3 : state.format;
       ['a', 'b'].forEach(team => {
         const box = document.getElementById(`inputs-${team}`);
         box.innerHTML = '';
-        for (let i = 0; i < state.format; i++) {
+        for (let i = 0; i < count; i++) {
           const inp = document.createElement('input');
           inp.type = 'text';
           inp.value = state.names[team][i];
@@ -465,12 +430,19 @@
 
     function renderTabs() {
       const el = document.getElementById('round-tabs');
+      if (state.mode === 'survival') {
+        el.innerHTML = `<button class="tab active">Supervivencia · 4x4 (6 entradas)</button>`;
+        return;
+      }
       el.innerHTML = '';
       ROUNDS_CONFIG.forEach(cfg => {
         const btn = document.createElement('button');
         btn.className = 'tab' + (cfg.id === activeRoundId ? ' active' : '');
         btn.textContent = `${cfg.name} (${cfg.patterns})`;
-        btn.onclick = () => { activeRoundId = cfg.id; render(); };
+        btn.onclick = () => {
+          activeRoundId = cfg.id;
+          render();
+        };
         el.appendChild(btn);
       });
     }
@@ -486,26 +458,26 @@
       const label = isA ? 'Equipo A' : 'Equipo B';
       const roundTotal = getTeamRoundTotal(tr);
 
-      const orderButtons = state.format > 1
-        ? `<div class="btn-row">
-            ${[1, 2, 3].map(sz => `<button class="${tr.order === sz ? (isA ? 'active' : 'active-b') : ''}" onclick="applyOrder('${roundId}','${team}',${sz})">${sz}y${sz}</button>`).join('')}
-           </div>`
-        : '';
+      const orderButtons = state.format > 1 ? `
+        <div class="btn-row">
+          ${[1, 2, 3].map(sz => `<button class="${tr.order === sz ? (isA ? 'active' : 'active-b') : ''}" onclick="applyOrder('${roundId}','${team}',${sz})">${sz}y${sz}</button>`).join('')}
+        </div>
+      ` : '';
 
       const cards = tr.patterns.map((p, idx) => {
         const mcName = state.names[team][p.mcIdx] || `${team.toUpperCase()}${p.mcIdx + 1}`;
         const scoreButtons = BASE_SCORES.map(v => {
           const sel = p.score === v ? (isA ? 'selected-a' : 'selected-b') : '';
-          return `<button class="score-btn ${sel}" onclick="setPatternScore('${roundId}','${team}',${idx},${v})">${fmtNum(v)}</button>`;
+          return `<button class="score-btn ${sel}" data-score-btn="${v}" onclick="setPatternScore('${roundId}','${team}',${idx},${v})">${fmtNum(v)}</button>`;
         }).join('');
         return `
-          <div class="pattern-card">
+          <div class="pattern-card" data-card="${roundId}-${team}-${idx}">
             <div class="pattern-top">
               <span>P${idx + 1}</span>
               <button class="mc-chip" title="Tocar para cambiar MC" onclick="cycleMc('${roundId}','${team}',${idx})">${mcName}</button>
             </div>
             <div class="score-grid">${scoreButtons}</div>
-            <button class="resp-btn ${p.resp ? 'on' : ''}" onclick="toggleResp('${roundId}','${team}',${idx})">
+            <button class="resp-btn ${p.resp ? 'on' : ''}" data-resp="${roundId}-${team}-${idx}" onclick="toggleResp('${roundId}','${team}',${idx})">
               ${p.resp ? 'Respuesta (+0.5) ✓' : 'Respuesta (+0.5)'}
             </button>
           </div>
@@ -515,107 +487,8 @@
       const renderExtraRow = (field, title) => `
         <div class="extra-row">
           <div class="extra-label">${title}</div>
-          <div class="extra-btns">
+          <div class="extra-btns" data-extra="${roundId}-${team}-${field}">
             ${EXTRA_SCORES.map(v => {
               const sel = tr[field] === v ? (isA ? 'active' : 'active-b') : '';
-              return `<button class="${sel}" onclick="setExtra('${roundId}','${team}','${field}',${v})">${fmtNum(v)}</button>`;
-            }).join('')}
-          </div>
-        </div>
-      `;
-
-      return `
-        <div class="team-block">
-          <div class="team-header">
-            <div class="team-title ${team}">${label}</div>
-            <div class="team-round-score">Ronda: <b>${fmtNum(roundTotal)}</b></div>
-          </div>
-          ${state.format > 1 ? `<div class="pattern-controls"><span>Reparto automático:</span>${orderButtons}</div>` : ''}
-          <div class="scroll-row">${cards}</div>
-          <div class="extras-box">
-            ${renderExtraRow('flow', 'Flow')}
-            ${renderExtraRow('tecnica', 'Técnica')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderRound() {
-      const cfg = ROUNDS_CONFIG.find(r => r.id === activeRoundId);
-      const container = document.getElementById('round-container');
-      container.innerHTML = `
-        <section class="section">
-          <div style="font-size:15px; font-weight:800; margin-bottom:2px;">${cfg.name} — ${cfg.patterns} patrones</div>
-          <div style="font-size:12px; color:var(--muted);">Deslizá horizontalmente para votar cada casilla. Tocá el nombre arriba si cambian el orden.</div>
-          ${renderTeamBlock(cfg.id, 'a')}
-          ${renderTeamBlock(cfg.id, 'b')}
-        </section>
-      `;
-    }
-
-    function renderTotals() {
-      let totalA = 0;
-      let totalB = 0;
-      const mcTotals = [];
-
-      ['a', 'b'].forEach(team => {
-        for (let i = 0; i < state.format; i++) {
-          mcTotals.push({
-            team,
-            name: state.names[team][i] || `${team.toUpperCase()}${i + 1}`,
-            pts: 0
-          });
-        }
-      });
-
-      ROUNDS_CONFIG.forEach(cfg => {
-        const ra = state.rounds[cfg.id].a;
-        const rb = state.rounds[cfg.id].b;
-        totalA += getTeamRoundTotal(ra);
-        totalB += getTeamRoundTotal(rb);
-
-        ['a', 'b'].forEach(team => {
-          const tr = state.rounds[cfg.id][team];
-          tr.patterns.forEach(p => {
-            const idx = (team === 'a' ? 0 : state.format) + p.mcIdx;
-            if (mcTotals[idx]) mcTotals[idx].pts += p.score + (p.resp ? 0.5 : 0);
-          });
-        });
-      });
-
-      document.getElementById('total-a').textContent = fmtNum(totalA);
-      document.getElementById('total-b').textContent = fmtNum(totalB);
-
-      const diff = totalA - totalB;
-      const statusEl = document.getElementById('status-diff');
-      if (diff === 0) statusEl.textContent = 'Empate';
-      else if (diff > 0) statusEl.textContent = `Ventaja Equipo A (+${fmtNum(diff)})`;
-      else statusEl.textContent = `Ventaja Equipo B (+${fmtNum(Math.abs(diff))})`;
-
-      mcTotals.sort((x, y) => y.pts - x.pts);
-      const top = mcTotals[0];
-      document.getElementById('mvp-badge').textContent =
-        top && top.pts > 0 ? `MVP: ${top.name} (${fmtNum(top.pts)})` : 'MVP: -';
-
-      document.getElementById('mvp-list').innerHTML = mcTotals.map(m => `
-        <div class="mvp-item">
-          <span style="color:${m.team === 'a' ? 'var(--accent-a)' : 'var(--accent-b)'}; font-weight:700;">${m.name}</span>
-          <span><b>${fmtNum(m.pts)}</b> pts</span>
-        </div>
-      `).join('');
-    }
-
-    function render() {
-      [1, 2, 3].forEach(n => {
-        document.getElementById(`fmt-${n}`).className = state.format === n ? 'active' : '';
-      });
-      renderNames();
-      renderTabs();
-      renderRound();
-      renderTotals();
-    }
-
-    render();
-  </script>
-</body>
-</html>
+              return `<button class="${sel}" data-extra-val="${v}" onclick="setExtra('${roundId}','${team}','${field}',${v})">${fmtNum(v)}</button>`;
+            }).join(''
