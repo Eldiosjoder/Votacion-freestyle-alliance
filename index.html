@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Votación Freestyle</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181c24;
+      --accent: #00e5a8;
+      --accent2: #ff4d6d;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .app { max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 1.2rem; margin: 0 0 10px; text-align: center; }
+    .rounds {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    }
+    .round-btn {
+      border: 1px solid #2b3240; background: var(--card); color: var(--text);
+      padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .round-btn.active { background: var(--accent); color: #08120e; border-color: var(--accent); }
+    .board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mc {
+      background: var(--card); border-radius: 14px; padding: 12px;
+      border: 1px solid #262c38;
+    }
+    .mc input {
+      width: 100%; background: #101319; color: var(--text); border: 1px solid #2c3342;
+      border-radius: 8px; padding: 8px; font-size: 1rem; font-weight: 700; text-align: center;
+    }
+    .score {
+      font-size: 2.3rem; font-weight: 800; text-align: center; margin: 10px 0 4px;
+    }
+    .mc-a .score { color: var(--accent); }
+    .mc-b .score { color: var(--accent2); }
+    .sub { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+    .pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pts button {
+      padding: 12px 6px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
+      background: #232936; color: var(--text); cursor: pointer;
+    }
+    .pts button:active { transform: scale(0.96); }
+    .extras { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .extra-btn {
+      flex: 1; min-width: 72px; padding: 7px 6px; border-radius: 8px;
+      border: 1px solid #323a4b; background: transparent; color: var(--muted); font-size: 0.78rem; cursor: pointer;
+    }
+    .extra-btn.on { background: #263145; color: var(--text); border-color: var(--accent); }
+    .footer {
+      margin-top: 12px; background: var(--card); border-radius: 14px; padding: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+    }
+    .verdict { font-weight: 700; font-size: 0.95rem; }
+    .actions { display: flex; gap: 8px; }
+    .btn-sec {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid #333b4d;
+      background: #1d222c; color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    .btn-danger { border-color: #6b2737; color: #ff8fa3; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Planilla Freestyle</h1>
+    <div class="rounds" id="rounds"></div>
+
+    <div class="board">
+      <div class="mc mc-a">
+        <input id="nameA" value="MC 1" aria-label="Nombre MC 1" />
+        <div class="score" id="scoreA">0</div>
+        <div class="sub" id="roundSubA">Ronda: 0</div>
+        <div class="pts" id="ptsA"></div>
+        <div class="extras" id="extrasA"></div>
+      </div>
+
+      <div class="mc mc-b">
+        <input id="nameB" value="MC 2" aria-label="Nombre MC 2" />
+        <div class="score" id="scoreB">0</div>
+        <div class="sub" id="roundSubB">Ronda: 0</div>
+        <div class="pts" id="ptsB"></div>
+        <div class="extras" id="extrasB"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="verdict" id="verdict">Empate (0.0 pts)</div>
+      <div class="actions">
+        <button class="btn-sec" id="undoBtn">Deshacer</button>
+        <button class="btn-sec btn-danger" id="resetBtn">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROUNDS = ["Easy", "Hard", "Temáticas", "Réplica"];
+    const VALUES = [0, 0.5, 1, 2, 3, 4];
+    const EXTRAS = ["Flow", "Técnica", "Escena"];
+    const STORAGE_KEY = "freestyle_vote_v1";
+
+    let state = loadState();
+
+    function defaultState() {
+      const rounds = {};
+      ROUNDS.forEach(r => {
+        rounds[r] = { A: 0, B: 0, extrasA: [], extrasB: [] };
+      });
+      return { nameA: "MC 1", nameB: "MC 2", currentRound: ROUNDS[0], rounds, history: [] };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function addPoints(side, val) {
+      const r = state.currentRound;
+      state.history.push(JSON.stringify(state));
+      state.rounds[r][side] = +(state.rounds[r][side] + val).toFixed(1);
+      saveState();
+      render();
+    }
+
+    function toggleExtra(side, label) {
+      const r = state.currentRound;
+      const key = side === "A" ? "extrasA" : "extrasB";
+      state.history.push(JSON.stringify(state));
+      const arr = state.rounds[r][key];
+      const idx = arr.indexOf(label);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(label);
+      saveState();
+      render();
+    }
+
+    function render() {
+      const roundsEl = document.getElementById("rounds");
+      roundsEl.innerHTML = "";
+      ROUNDS.forEach(r => {
+        const btn = document.createElement("button");
+        btn.className = "round-btn" + (state.currentRound === r ? " active" : "");
+        btn.textContent = r;
+        btn.onclick = () => { state.currentRound = r; saveState(); render(); };
+        roundsEl.appendChild(btn);
+      });
+
+      document.getElementById("nameA").value = state.nameA;
+      document.getElementById("nameB").value = state.nameB;
+
+      let totalA = 0, totalB = 0;
+      ROUNDS.forEach(r => {
+        totalA += state.rounds[r].A + state.rounds[r].extrasA.length * 0.5;
+        totalB += state.rounds[r].B + state.rounds[r].extrasB.length * 0.5;
+      });
+
+      const cur = state.rounds[state.currentRound];
+      const curA = cur.A + cur.extrasA.length * 0.5;
+      const curB = cur.B + cur.extrasB.length * 0.5;
+
+      document.getElementById("scoreA").textContent = totalA.toFixed(1);
+      document.getElementById("scoreB").textContent = totalB.toFixed(1);
+      document.getElementById("roundSubA").textContent = `${state.currentRound}: ${curA.toFixed(1)}`;
+      document.getElementById("roundSubB").textContent = `${state.currentRound}: ${curB.toFixed(1)}`;
+
+      ["A", "B"].forEach(side => {
+        const ptsBox = document.getElementById("pts" + side);
+        ptsBox.innerHTML = "";
+        VALUES.forEach(v => {
+          const b = document.createElement("button");
+          b.textContent = v === 0 ? "0" : `+${v}`;
+          b.onclick = () => addPoints(side, v);
+          ptsBox.appendChild(b);
+        });
+
+        const exBox = document.getElementById("extras" + side);
+        exBox.innerHTML = "";
+        const activeList = cur[side === "A" ? "extrasA" : "extrasB"];
+        EXTRAS.forEach(label => {
+          const b = document.createElement("button");
+          const on = activeList.includes(label);
+          b.className = "extra-btn" + (on ? " on" : "");
+          b.textContent = `${label} ${on ? "(+0.5)" : ""}`;
+          b.onclick = () => toggleExtra(side, label);
+          exBox.appendChild(b);
+        });
+      });
+
+      const diff = +(totalA - totalB).toFixed(1);
+      const verdict = document.getElementById("verdict");
+      if (diff === 0) verdict.textContent = "Empate / Réplica (0.0 dif)";
+      else if (diff > 0) verdict.textContent = `Ventaja ${state.nameA} (+${diff.toFixed(1)})`;
+      else verdict.textContent = `Ventaja ${state.nameB} (+${Math.abs(diff).toFixed(1)})`;
+    }
+
+    document.getElementById("nameA").oninput = e => { state.nameA = e.target.value; saveState(); render(); };
+    document.getElementById("nameB").oninput = e => { state.nameB = e.target.value; saveState(); render(); };
+    document.getElementById("undoBtn").onclick = () => {
+      if (!state.history.length) return;
+      state = JSON.parse(state.history.pop());
+      saveState();
+      render();
+    };
+    document.getElementById("resetBtn").onclick = () => {
+      state = defaultState();
+      saveState();
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
