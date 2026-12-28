@@ -1268,6 +1268,10 @@
         '</pre>'
       );
     }
+    
+    window.onerror = function (msg, src, line) {
+  document.body.innerHTML += '<div style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#900;color:#fff;padding:10px;font-size:12px;">ERROR: ' + msg + ' (línea ' + line + ')</div>';
+};    
   </script>
 </body>
 </html>
