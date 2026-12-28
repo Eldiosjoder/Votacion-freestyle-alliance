@@ -2,35 +2,35 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freestyle Judging PWA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Freestyle Judging</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --panel: #181c24;
-      --panel-2: #222834;
+      --bg: #0c0e12;
+      --panel: #151921;
+      --panel-2: #1e2430;
       --text: #eef2f7;
-      --muted: #9aa5b4;
+      --muted: #94a0b2;
       --accent-a: #38bdf8;
       --accent-b: #fb7185;
       --warn: #fbbf24;
       --danger: #ef4444;
       --ok: #22c55e;
-      --border: #2d3545;
+      --border: #2a3242;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 120px;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(15, 17, 21, 0.95);
+      z-index: 20;
+      background: rgba(12, 14, 18, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 10px 12px;
@@ -42,44 +42,64 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    h1 { margin: 0; font-size: 16px; }
+    h1 { margin: 0; font-size: 16px; letter-spacing: 0.2px; }
     .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
     button {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 7px 10px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
-    button.active {
-      background: #2563eb;
-      border-color: #3b82f6;
-      color: #fff;
-    }
-    button.active-b {
-      background: #be123c;
-      border-color: #fb7185;
-      color: #fff;
-    }
+    button:active { transform: scale(0.98); }
+    button.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    button.active-b { background: #be123c; border-color: #fb7185; color: #fff; }
+    button.warn-active { background: var(--warn); border-color: var(--warn); color: #111; }
     button.danger {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.55);
       color: #fca5a5;
     }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
     .section {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      margin: 12px;
+      margin: 10px 12px;
+    }
+    .replica-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+    .replica-bar.missing {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.08);
+    }
+    .setup-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 0;
+      font-size: 13px;
+      font-weight: 700;
     }
     .teams-setup {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-top: 10px;
     }
     @media (max-width: 560px) {
       .teams-setup { grid-template-columns: 1fr; }
@@ -92,11 +112,9 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
+      font-size: 13px;
     }
-    .team-name-input {
-      font-weight: 700;
-      margin-bottom: 8px !important;
-    }
+    .team-name-input { font-weight: 700; }
     .team-name-input.a { border-color: rgba(56, 189, 248, 0.55); color: var(--accent-a); }
     .team-name-input.b { border-color: rgba(251, 113, 133, 0.55); color: var(--accent-b); }
     .tabs {
@@ -105,52 +123,107 @@
       overflow-x: auto;
       padding: 0 12px 4px;
     }
-    .tab { white-space: nowrap; }
-    .round-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 10px;
-      background: var(--bg);
-    }
-    .round-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .pattern-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 0;
-      border-top: 1px solid #1e2430;
-      flex-wrap: wrap;
-    }
-    .scores {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      max-width: 100%;
-      padding-bottom: 2px;
-    }
-    .score-btn { padding: 5px 7px; font-size: 12px; min-width: 34px; flex: 0 0 auto; }
-    .score-btn.selected-a { background: var(--accent-a); color: #08111a; border-color: var(--accent-a); }
-    .score-btn.selected-b { background: var(--accent-b); color: #1a070c; border-color: var(--accent-b); }
-    .surv-grid {
+    .tab { white-space: nowrap; flex: 0 0 auto; }
+    .round-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 8px;
     }
     @media (max-width: 680px) {
-      .surv-grid { grid-template-columns: 1fr; }
+      .round-grid { grid-template-columns: 1fr; }
     }
+    .side-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .side-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #1e2430;
+    }
+    .side-head.a { color: var(--accent-a); }
+    .side-head.b { color: var(--accent-b); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+    }
+    .vote-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+    .vote-card.has-score-a { border-color: rgba(56, 189, 248, 0.7); }
+    .vote-card.has-score-b { border-color: rgba(251, 113, 133, 0.7); }
+    .vote-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .vote-card-mc {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vote-card-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vote-card-val.a { color: var(--accent-a); }
+    .vote-card-val.b { color: var(--accent-b); }
+    .resp-pill {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--warn);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      width: fit-content;
+    }
+    .extra-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #1e2430;
+    }
+    .extra-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      width: 100%;
+    }
+    .extra-card span:last-child { color: var(--warn); font-size: 14px; }
     .mc-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
-    .mc-chip.elim { opacity: 0.45; text-decoration: line-through; }
+    .mc-chip.elim { opacity: 0.42; text-decoration: line-through; }
     .surv-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -166,11 +239,7 @@
       border-radius: 8px;
       padding: 8px 10px;
       font-size: 12px;
-    }
-    .surv-close-box {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      line-height: 1.35;
     }
     .surv-history-item {
       background: var(--panel-2);
@@ -179,15 +248,21 @@
       padding: 8px 10px;
       margin-top: 6px;
       font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      line-height: 1.4;
     }
     .surv-history-item.best {
       border-color: var(--warn);
       box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+    .alert-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 700;
     }
     .mvp-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .mvp-item {
@@ -202,27 +277,102 @@
     .footer-bar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: rgba(15, 17, 21, 0.96);
+      z-index: 20;
+      background: rgba(12, 14, 18, 0.98);
       border-top: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 10px 12px 12px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 8px;
+      min-height: 66px;
     }
     .sb-team {
       font-weight: 800;
       font-size: 14px;
-      transition: transform 0.18s ease;
+      line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: transform 0.18s ease;
     }
     .sb-team.a { color: var(--accent-a); }
     .sb-team.b { color: var(--accent-b); text-align: right; }
-    .sb-center { text-align: center; font-size: 12px; color: var(--muted); }
-    .pop { transform: scale(1.12); color: var(--warn); }
+    .sb-center {
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+    .sb-center .replica-alert {
+      color: var(--warn);
+      font-weight: 800;
+    }
+    .pop { transform: scale(1.08); }
     .muted { color: var(--muted); font-size: 12px; }
+
+    /* Modal de votación */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .modal-title { font-size: 15px; font-weight: 800; }
+    .modal-scores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .modal-score-btn {
+      padding: 14px 8px;
+      font-size: 17px;
+      font-weight: 800;
+      border-radius: 10px;
+    }
+    .modal-score-btn.sel-a { background: var(--accent-a); border-color: var(--accent-a); color: #06101a; }
+    .modal-score-btn.sel-b { background: var(--accent-b); border-color: var(--accent-b); color: #19050a; }
+    .modal-score-btn.sel-w { background: var(--warn); border-color: var(--warn); color: #111; }
+    .modal-resp-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .modal-resp-btn.on {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .modal-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -239,26 +389,30 @@
     </div>
   </header>
 
+  <section class="section replica-bar" id="replica-section">
+    <div>
+      <div style="font-size:13px;font-weight:800;color:var(--warn);">Diferencia para réplica (obligatorio)</div>
+      <div class="muted" id="replica-hint">Elegí 0.5, 1 o 1.5 para habilitar la votación.</div>
+    </div>
+    <div class="btn-row">
+      <button id="rep-0.5" onclick="setReplicaDiff(0.5)">0.5</button>
+      <button id="rep-1" onclick="setReplicaDiff(1)">1</button>
+      <button id="rep-1.5" onclick="setReplicaDiff(1.5)">1.5</button>
+    </div>
+  </section>
+
   <section class="section">
-    <div class="teams-setup">
+    <button class="setup-toggle" onclick="toggleSetup()">
+      <span id="setup-summary">Equipos y MCs</span>
+      <span id="setup-arrow">▾</span>
+    </button>
+    <div class="teams-setup" id="teams-setup-body">
       <div class="team-box">
-        <input
-          id="team-name-a"
-          class="team-name-input a"
-          type="text"
-          placeholder="Nombre del Equipo A"
-          oninput="updateTeamName('a', this.value)"
-        />
+        <input id="team-name-a" class="team-name-input a" type="text" placeholder="Nombre del Equipo A" oninput="updateTeamName('a', this.value)" />
         <div id="inputs-a"></div>
       </div>
       <div class="team-box">
-        <input
-          id="team-name-b"
-          class="team-name-input b"
-          type="text"
-          placeholder="Nombre del Equipo B"
-          oninput="updateTeamName('b', this.value)"
-        />
+        <input id="team-name-b" class="team-name-input b" type="text" placeholder="Nombre del Equipo B" oninput="updateTeamName('b', this.value)" />
         <div id="inputs-b"></div>
       </div>
     </div>
@@ -268,9 +422,7 @@
   <main id="round-container"></main>
 
   <section class="section" id="mvp-section">
-    <div id="ranking-title" style="font-size:13px;font-weight:700;color:var(--warn);">
-      Ranking MVP (patrones + réplicas)
-    </div>
+    <div style="font-size:13px;font-weight:800;color:var(--warn);">Ranking MVP (patrones + réplicas)</div>
     <div class="mvp-list" id="mvp-list"></div>
   </section>
 
@@ -278,48 +430,64 @@
     <div class="sb-team a" id="total-a">Equipo A: 0</div>
     <div class="sb-center">
       <div id="status-diff">Empate</div>
-      <div id="mvp-badge">MVP: -</div>
+      <div id="status-sub">MVP: -</div>
     </div>
     <div class="sb-team b" id="total-b">Equipo B: 0</div>
   </footer>
 
+  <!-- Modal de votación -->
+  <div class="modal-backdrop" id="vote-modal" onclick="backdropClose(event)">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="modal-title">Votar entrada</div>
+          <div class="muted" id="modal-subtitle"></div>
+        </div>
+        <button onclick="closeVoteModal()">Listo</button>
+      </div>
+      <div class="modal-scores" id="modal-scores"></div>
+      <button class="modal-resp-btn" id="modal-resp-btn" onclick="toggleModalResp()">Respuesta (+0.5)</button>
+    </div>
+  </div>
+
   <script>
-    const FORMAT_ROUNDS = {
-      1: [
-        { id: 'r1_1v1', name: 'Temática ida/vuelta', patterns: 4 },
-        { id: 'r2_1v1', name: 'Libre 4x4', patterns: 5 },
-        { id: 'rep_1v1', name: 'Réplica 4x4 (1v1)', patterns: 5 },
-        { id: 'extra_8x8', name: '8x8 extra', patterns: 8 }
-      ],
-      2: [
+    const BASE_SCORES = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4];
+    const EXTRA_SCORES = [0, 0.5, 1, 1.5, 2];
+    const STORAGE_KEY = 'vfa_planilla_v3';
+
+    function getRoundsForFormat(fmt) {
+      if (fmt === 1) {
+        return [
+          { id: 'r1_1v1', name: 'Temática ida/vuelta', patterns: 4 },
+          { id: 'r2_1v1', name: 'Libre 4x4', patterns: 5 },
+          { id: 'rep_1v1', name: 'Réplica 4x4 (1v1)', patterns: 5 },
+          { id: 'extra_8x8', name: '8x8 ida/vuelta (2 c/u)', patterns: 2 }
+        ];
+      }
+      if (fmt === 3) {
+        return [
+          { id: 'r1_3v3', name: 'Minuto grupal ida/vuelta', patterns: 6 },
+          { id: 'r2_3v3', name: '4x4 por turnos', patterns: 6 },
+          { id: 'rep_3v3', name: 'Réplica 4x4 (1v1)', patterns: 5 },
+          { id: 'extra_8x8', name: '8x8 ida/vuelta (2 por MC)', patterns: 6 }
+        ];
+      }
+      return [
         { id: 'r1_2v2', name: 'Minuto libre c/u', patterns: 4 },
         { id: 'r2_2v2', name: '4x4 relevo', patterns: 6 },
         { id: 'rep_2v2', name: 'Réplica 4x4 (1v1)', patterns: 5 },
-        { id: 'extra_8x8', name: '8x8 extra', patterns: 8 }
-      ],
-      3: [
-        { id: 'r1_3v3', name: 'Minuto grupal ida/vuelta', patterns: 6 },
-        { id: 'r2_3v3', name: '4x4 por turnos', patterns: 6 },
-        { id: 'rep_3v3', name: 'Réplica 4x4 (1v1)', patterns: 5 },
-        { id: 'extra_8x8', name: '8x8 extra', patterns: 8 }
-      ]
-    };
-
-    const BASE_SCORES = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4];
-    const EXTRA_SCORES = [0, 0.5, 1, 1.5, 2];
-    const STORAGE_KEY = 'vfa_planilla_v2';
-
-    function getRoundsForFormat(fmt) {
-      return FORMAT_ROUNDS[fmt] || FORMAT_ROUNDS[2];
+        { id: 'extra_8x8', name: '8x8 ida/vuelta (2 por MC)', patterns: 4 }
+      ];
     }
 
     function createEmptyTeamRound(cfg, fmt) {
+      const is8x8 = cfg.id === 'extra_8x8';
       return {
-        order: 1,
         flow: 0,
         tecnica: 0,
         patterns: Array.from({ length: cfg.patterns }, (_, i) => ({
-          mcIdx: i % fmt,
+          mcIdx: is8x8 ? Math.floor(i / 2) % fmt : i % fmt,
+          leg: is8x8 ? (i % 2 === 0 ? 'Ida' : 'Vuelta') : null,
           score: 0,
           resp: false
         }))
@@ -342,7 +510,10 @@
         entriesB: Array(6).fill(0),
         respA: Array(6).fill(false),
         respB: Array(6).fill(false),
-        keepWinner: { a: true, b: true },
+        flowA: 0,
+        tecnicaA: 0,
+        flowB: 0,
+        tecnicaB: 0,
         history: []
       };
     }
@@ -351,7 +522,8 @@
       s.roundsByFmt = s.roundsByFmt || {};
       s.roundsByFmt[fmt] = s.roundsByFmt[fmt] || {};
       getRoundsForFormat(fmt).forEach(cfg => {
-        if (!s.roundsByFmt[fmt][cfg.id]) {
+        const existing = s.roundsByFmt[fmt][cfg.id];
+        if (!existing || !existing.a || !existing.b || existing.a.patterns.length !== cfg.patterns) {
           s.roundsByFmt[fmt][cfg.id] = createEmptyRound(cfg, fmt);
         }
       });
@@ -361,6 +533,8 @@
       const s = {
         mode: 'standard',
         format: fmt,
+        replicaDiff: null,
+        setupOpen: true,
         teamNames: { a: 'Equipo A', b: 'Equipo B' },
         names: { a: ['A1', 'A2', 'A3'], b: ['B1', 'B2', 'B3'] },
         roundsByFmt: {},
@@ -376,21 +550,25 @@
         if (!raw) return createDefaultState(2);
         const parsed = JSON.parse(raw);
         const fmt = [1, 2, 3].includes(parsed.format) ? parsed.format : 2;
-        const survDef = createDefaultSurvival();
-        const surv = Object.assign({}, survDef, parsed.survival || {});
+        const surv = Object.assign(createDefaultSurvival(), parsed.survival || {});
         surv.eliminated = Object.assign({ a: [], b: [] }, surv.eliminated || {});
         surv.current = Object.assign({ a: 0, b: 0 }, surv.current || {});
         surv.streak = Object.assign({ a: 0, b: 0 }, surv.streak || {});
-        surv.keepWinner = Object.assign({ a: true, b: true }, surv.keepWinner || {});
         surv.entriesA = Array.from({ length: 6 }, (_, i) => Number(surv.entriesA?.[i] || 0));
         surv.entriesB = Array.from({ length: 6 }, (_, i) => Number(surv.entriesB?.[i] || 0));
         surv.respA = Array.from({ length: 6 }, (_, i) => Boolean(surv.respA?.[i]));
         surv.respB = Array.from({ length: 6 }, (_, i) => Boolean(surv.respB?.[i]));
+        surv.flowA = Number(surv.flowA || 0);
+        surv.tecnicaA = Number(surv.tecnicaA || 0);
+        surv.flowB = Number(surv.flowB || 0);
+        surv.tecnicaB = Number(surv.tecnicaB || 0);
         surv.history = Array.isArray(surv.history) ? surv.history : [];
 
         const merged = {
           mode: parsed.mode === 'survival' ? 'survival' : 'standard',
           format: fmt,
+          replicaDiff: [0.5, 1, 1.5].includes(parsed.replicaDiff) ? parsed.replicaDiff : null,
+          setupOpen: parsed.setupOpen !== false,
           teamNames: {
             a: parsed.teamNames?.a || 'Equipo A',
             b: parsed.teamNames?.b || 'Equipo B'
@@ -411,6 +589,7 @@
 
     let state = loadState();
     let activeRoundId = getRoundsForFormat(state.format)[0].id;
+    let modalCtx = null;
     let lastTotalsKey = '';
 
     function saveState() {
@@ -418,12 +597,12 @@
     }
 
     function getTeamLabel(team) {
-      const val = (state.teamNames?.[team] || '').trim();
-      return val || (team === 'a' ? 'Equipo A' : 'Equipo B');
+      return (state.teamNames?.[team] || '').trim() || (team === 'a' ? 'Equipo A' : 'Equipo B');
     }
 
     function fmtNum(n) {
-      return Number.isInteger(n) ? String(n) : Number(n).toFixed(1);
+      const v = Math.round(Number(n || 0) * 10) / 10;
+      return Number.isInteger(v) ? String(v) : v.toFixed(1);
     }
 
     function triggerPop(el) {
@@ -431,7 +610,29 @@
       el.classList.remove('pop');
       void el.offsetWidth;
       el.classList.add('pop');
-      setTimeout(() => el.classList.remove('pop'), 220);
+      setTimeout(() => el.classList.remove('pop'), 200);
+    }
+
+    function requireReplicaDiff() {
+      if (state.replicaDiff == null) {
+        alert('Primero elegí la diferencia para réplica (0.5, 1 o 1.5).');
+        const el = document.getElementById('replica-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+      return true;
+    }
+
+    function setReplicaDiff(val) {
+      state.replicaDiff = val;
+      saveState();
+      render();
+    }
+
+    function toggleSetup() {
+      state.setupOpen = !state.setupOpen;
+      saveState();
+      renderNames();
     }
 
     function setFormat(fmt) {
@@ -447,11 +648,10 @@
       state.mode = mode;
       saveState();
       render();
-    }
-
-    function updateTeamName(team, val) {
+    }function updateTeamName(team, val) {
       state.teamNames[team] = val;
       saveState();
+      renderNamesSummary();
       renderRound();
       renderTotals();
     }
@@ -459,41 +659,27 @@
     function updateName(team, idx, val) {
       state.names[team][idx] = val;
       saveState();
-      if (state.mode === 'survival') renderRound();
-      renderTotals();
-    }
-
-    function applyOrder(roundId, team, order) {
-      state.roundsByFmt[state.format][roundId][team].order = order;
-      saveState();
-      renderRound();
-    }
-
-    function setScore(roundId, team, pIdx, val) {
-      state.roundsByFmt[state.format][roundId][team].patterns[pIdx].score = val;
-      saveState();
       renderRound();
       renderTotals();
     }
 
-    function toggleResp(roundId, team, pIdx) {
-      const p = state.roundsByFmt[state.format][roundId][team].patterns[pIdx];
-      p.resp = !p.resp;
-      saveState();
-      renderRound();
-      renderTotals();
+    function getTeamRoundTotal(side) {
+      const pSum = side.patterns.reduce((acc, p) => acc + Number(p.score || 0) + (p.resp ? 0.5 : 0), 0);
+      return pSum + Number(side.flow || 0) + Number(side.tecnica || 0);
     }
 
-    function setExtra(roundId, team, field, val) {
-      state.roundsByFmt[state.format][roundId][team][field] = val;
-      saveState();
-      renderRound();
-      renderTotals();
+    function getSurvivalCurrentTotal(s, team) {
+      const isA = team === 'a';
+      const entries = isA ? s.entriesA : s.entriesB;
+      const resps = isA ? s.respA : s.respB;
+      const flow = isA ? s.flowA : s.flowB;
+      const tecnica = isA ? s.tecnicaA : s.tecnicaB;
+      return entries.reduce((acc, v, i) => acc + Number(v || 0) + (resps[i] ? 0.5 : 0), 0) + Number(flow || 0) + Number(tecnica || 0);
     }
 
-    function getTeamRoundTotal(tr, isExtra) {
-      const pSum = tr.patterns.reduce((acc, p) => acc + (p.score || 0) + (p.resp ? 0.5 : 0), 0);
-      return pSum + (isExtra ? (tr.flow || 0) + (tr.tecnica || 0) : 0);
+    function getAliveIndices(team) {
+      const elim = state.survival.eliminated[team] || [];
+      return [0, 1, 2].filter(i => !elim.includes(i));
     }
 
     function pickNextAlive(team, currentIdx) {
@@ -502,23 +688,7 @@
         const cand = (currentIdx + offset) % 3;
         if (!elim.includes(cand)) return cand;
       }
-      return currentIdx;
-    }
-
-    function setSurvivalEntry(team, idx, val) {
-      if (team === 'a') state.survival.entriesA[idx] = val;
-      else state.survival.entriesB[idx] = val;
-      saveState();
-      renderRound();
-      renderTotals();
-    }
-
-    function toggleSurvivalResp(team, idx) {
-      if (team === 'a') state.survival.respA[idx] = !state.survival.respA[idx];
-      else state.survival.respB[idx] = !state.survival.respB[idx];
-      saveState();
-      renderRound();
-      renderTotals();
+      return -1;
     }
 
     function toggleSurvivalElim(team, mcIdx) {
@@ -526,8 +696,12 @@
       const pos = arr.indexOf(mcIdx);
       if (pos >= 0) arr.splice(pos, 1);
       else arr.push(mcIdx);
-      if (state.survival.eliminated[team].includes(state.survival.current[team])) {
-        state.survival.current[team] = pickNextAlive(team, state.survival.current[team]);
+
+      const alive = getAliveIndices(team);
+      if (!alive.length) {
+        state.survival.current[team] = -1;
+      } else if (!alive.includes(state.survival.current[team])) {
+        state.survival.current[team] = alive[0];
       }
       saveState();
       renderRound();
@@ -543,57 +717,57 @@
       s.history.forEach(h => {
         const ptsA = Number(h.ptsA || 0);
         const ptsB = Number(h.ptsB || 0);
-        const nameA = state.names.a[h.mcA] || `A${h.mcA + 1}`;
-        const nameB = state.names.b[h.mcB] || `B${h.mcB + 1}`;
-
+        const nameA = h.nameA || state.names.a[h.mcA] || `A${h.mcA + 1}`;
+        const nameB = h.nameB || state.names.b[h.mcB] || `B${h.mcB + 1}`;
         if (ptsA > bestScore) {
-          bestScore = ptsA;
-          bestMatch = h;
-          bestMcName = nameA;
-          bestTeam = 'a';
+          bestScore = ptsA; bestMatch = h; bestMcName = nameA; bestTeam = 'a';
         }
         if (ptsB > bestScore) {
-          bestScore = ptsB;
-          bestMatch = h;
-          bestMcName = nameB;
-          bestTeam = 'b';
+          bestScore = ptsB; bestMatch = h; bestMcName = nameB; bestTeam = 'b';
         }
       });
 
-      if (!bestMatch) return null;
-      return { match: bestMatch, pts: bestScore, mcName: bestMcName, team: bestTeam };
+      return bestMatch ? { match: bestMatch, pts: bestScore, mcName: bestMcName, team: bestTeam } : null;
     }
 
     function getIndividualRecord(s) {
       let best = null;
       s.history.forEach(h => {
-        const nameA = state.names.a[h.mcA] || `A${h.mcA + 1}`;
-        const nameB = state.names.b[h.mcB] || `B${h.mcB + 1}`;
+        const nameA = h.nameA || state.names.a[h.mcA] || `A${h.mcA + 1}`;
+        const nameB = h.nameB || state.names.b[h.mcB] || `B${h.mcB + 1}`;
         if (!best || h.ptsA > best.pts) best = { name: nameA, pts: h.ptsA };
         if (h.ptsB > best.pts) best = { name: nameB, pts: h.ptsB };
       });
-      const curA = s.entriesA.reduce((acc, v, i) => acc + v + (s.respA[i] ? 0.5 : 0), 0);
-      const curB = s.entriesB.reduce((acc, v, i) => acc + v + (s.respB[i] ? 0.5 : 0), 0);
-      const curNameA = state.names.a[s.current.a] || `A${s.current.a + 1}`;
-      const curNameB = state.names.b[s.current.b] || `B${s.current.b + 1}`;
-      if (!best || curA > best.pts) best = { name: curNameA, pts: curA };
-      if (curB > best.pts) best = { name: curNameB, pts: curB };
+      const curA = getSurvivalCurrentTotal(s, 'a');
+      const curB = getSurvivalCurrentTotal(s, 'b');
+      if (s.current.a >= 0 && (!best || curA > best.pts)) best = { name: state.names.a[s.current.a] || `A${s.current.a + 1}`, pts: curA };
+      if (s.current.b >= 0 && (!best || curB > best.pts)) best = { name: state.names.b[s.current.b] || `B${s.current.b + 1}`, pts: curB };
       return best;
     }
 
     function closeSurvivalMatchup(winner) {
+      if (!requireReplicaDiff()) return;
       const s = state.survival;
-      const ptsA = s.entriesA.reduce((acc, v, i) => acc + v + (s.respA[i] ? 0.5 : 0), 0);
-      const ptsB = s.entriesB.reduce((acc, v, i) => acc + v + (s.respB[i] ? 0.5 : 0), 0);
+      const aliveA = getAliveIndices('a');
+      const aliveB = getAliveIndices('b');
+      if (!aliveA.length || !aliveB.length) {
+        alert('Un equipo ya no tiene MCs disponibles. Reviví uno o reiniciá la ronda.');
+        return;
+      }
+
       const loser = winner === 'a' ? 'b' : 'a';
-      const mcA = s.current.a;
-      const mcB = s.current.b;
+      const mcA = s.current.a >= 0 ? s.current.a : aliveA[0];
+      const mcB = s.current.b >= 0 ? s.current.b : aliveB[0];
+      const ptsA = getSurvivalCurrentTotal(s, 'a');
+      const ptsB = getSurvivalCurrentTotal(s, 'b');
 
       s.history.push({
         id: Date.now(),
         winner,
         mcA,
         mcB,
+        nameA: state.names.a[mcA] || `A${mcA + 1}`,
+        nameB: state.names.b[mcB] || `B${mcB + 1}`,
         ptsA,
         ptsB
       });
@@ -607,15 +781,14 @@
       }
       s.current[loser] = pickNextAlive(loser, loserMc);
 
-      if (!s.keepWinner[winner]) {
-        const winnerMc = winner === 'a' ? mcA : mcB;
-        s.current[winner] = pickNextAlive(winner, winnerMc);
-      }
-
       s.entriesA = Array(6).fill(0);
       s.entriesB = Array(6).fill(0);
       s.respA = Array(6).fill(false);
       s.respB = Array(6).fill(false);
+      s.flowA = 0;
+      s.tecnicaA = 0;
+      s.flowB = 0;
+      s.tecnicaB = 0;
 
       saveState();
       renderRound();
@@ -632,20 +805,146 @@
 
     function resetAll() {
       if (!confirm('¿Reiniciar todos los puntajes?')) return;
-      const keepNames = state.names;
-      const keepTeamNames = state.teamNames;
-      const keepFmt = state.format;
-      const keepMode = state.mode;
-      state = createDefaultState(keepFmt);
-      state.names = keepNames;
-      state.teamNames = keepTeamNames;
-      state.mode = keepMode;
-      activeRoundId = getRoundsForFormat(keepFmt)[0].id;
+      const keep = {
+        names: state.names,
+        teamNames: state.teamNames,
+        format: state.format,
+        mode: state.mode,
+        replicaDiff: state.replicaDiff
+      };
+      state = createDefaultState(keep.format);
+      state.names = keep.names;
+      state.teamNames = keep.teamNames;
+      state.mode = keep.mode;
+      state.replicaDiff = keep.replicaDiff;
+      activeRoundId = getRoundsForFormat(keep.format)[0].id;
       saveState();
       render();
     }
 
+    /* ---- Modal de votación ---- */
+    function openVoteModal(ctx) {
+      if (!requireReplicaDiff()) return;
+      modalCtx = ctx;
+      renderVoteModal();
+      document.getElementById('vote-modal').classList.add('open');
+    }
+
+    function closeVoteModal() {
+      modalCtx = null;
+      document.getElementById('vote-modal').classList.remove('open');
+    }
+
+    function backdropClose(e) {
+      if (e.target.id === 'vote-modal') closeVoteModal();
+    }
+
+    function getCurrentModalValues() {
+      if (!modalCtx) return { score: 0, resp: false, isExtra: false };
+      if (modalCtx.kind === 'std-pattern') {
+        const p = state.roundsByFmt[state.format][modalCtx.roundId][modalCtx.team].patterns[modalCtx.idx];
+        return { score: p.score || 0, resp: Boolean(p.resp), isExtra: false };
+      }
+      if (modalCtx.kind === 'std-extra') {
+        const side = state.roundsByFmt[state.format][modalCtx.roundId][modalCtx.team];
+        return { score: side[modalCtx.field] || 0, resp: false, isExtra: true };
+      }
+      if (modalCtx.kind === 'surv-entry') {
+        const s = state.survival;
+        const isA = modalCtx.team === 'a';
+        return {
+          score: (isA ? s.entriesA : s.entriesB)[modalCtx.idx] || 0,
+          resp: Boolean((isA ? s.respA : s.respB)[modalCtx.idx]),
+          isExtra: false
+        };
+      }
+      const s = state.survival;
+      const key = `${modalCtx.field}${modalCtx.team.toUpperCase()}`;
+      return { score: s[key] || 0, resp: false, isExtra: true };
+    }
+
+    function setModalScore(val) {
+      if (!modalCtx) return;
+      if (modalCtx.kind === 'std-pattern') {
+        state.roundsByFmt[state.format][modalCtx.roundId][modalCtx.team].patterns[modalCtx.idx].score = val;
+      } else if (modalCtx.kind === 'std-extra') {
+        state.roundsByFmt[state.format][modalCtx.roundId][modalCtx.team][modalCtx.field] = val;
+      } else if (modalCtx.kind === 'surv-entry') {
+        if (modalCtx.team === 'a') state.survival.entriesA[modalCtx.idx] = val;
+        else state.survival.entriesB[modalCtx.idx] = val;
+      } else if (modalCtx.kind === 'surv-extra') {
+        state.survival[`${modalCtx.field}${modalCtx.team.toUpperCase()}`] = val;
+      }
+      saveState();
+      renderVoteModal();
+      renderRound();
+      renderTotals();
+    }
+
+    function toggleModalResp() {
+      if (!modalCtx) return;
+      if (modalCtx.kind === 'std-pattern') {
+        const p = state.roundsByFmt[state.format][modalCtx.roundId][modalCtx.team].patterns[modalCtx.idx];
+        p.resp = !p.resp;
+      } else if (modalCtx.kind === 'surv-entry') {
+        if (modalCtx.team === 'a') state.survival.respA[modalCtx.idx] = !state.survival.respA[modalCtx.idx];
+        else state.survival.respB[modalCtx.idx] = !state.survival.respB[modalCtx.idx];
+      }
+      saveState();
+      renderVoteModal();
+      renderRound();
+      renderTotals();
+    }
+
+    function renderVoteModal() {
+      if (!modalCtx) return;
+      const { score, resp, isExtra } = getCurrentModalValues();
+      document.getElementById('modal-title').textContent = modalCtx.title || 'Votar';
+      document.getElementById('modal-subtitle').textContent = modalCtx.subtitle || '';
+
+      const scores = isExtra ? EXTRA_SCORES : BASE_SCORES;
+      const selCls = isExtra ? 'sel-w' : (modalCtx.team === 'a' ? 'sel-a' : 'sel-b');
+      document.getElementById('modal-scores').innerHTML = scores
+        .map(v => `<button class="modal-score-btn ${score === v ? selCls : ''}" onclick="setModalScore(${v})">${v}</button>`)
+        .join('');
+
+      const respBtn = document.getElementById('modal-resp-btn');
+      if (isExtra) {
+        respBtn.style.display = 'none';
+      } else {
+        respBtn.style.display = '';
+        respBtn.className = 'modal-resp-btn' + (resp ? ' on' : '');
+        respBtn.textContent = resp ? '✓ Respuesta (+0.5) activa' : 'Respuesta (+0.5)';
+      }
+    }
+
+    /* ---- Render ---- */
+    function renderReplicaBar() {
+      const sec = document.getElementById('replica-section');
+      const hint = document.getElementById('replica-hint');
+      const missing = state.replicaDiff == null;
+      sec.className = 'section replica-bar' + (missing ? ' missing' : '');
+      hint.textContent = missing
+        ? 'Obligatorio: elegí 0.5, 1 o 1.5 antes de votar.'
+        : `Si la diferencia es ≤ ${state.replicaDiff}, se marca RÉPLICA.`;
+      [0.5, 1, 1.5].forEach(v => {
+        const btn = document.getElementById(`rep-${v}`);
+        if (btn) btn.className = state.replicaDiff === v ? 'warn-active' : '';
+      });
+    }
+
+    function renderNamesSummary() {
+      const summary = document.getElementById('setup-summary');
+      if (summary) summary.textContent = `Equipos y MCs · ${getTeamLabel('a')} vs ${getTeamLabel('b')}`;
+    }
+
     function renderNames() {
+      renderNamesSummary();
+      const body = document.getElementById('teams-setup-body');
+      const arrow = document.getElementById('setup-arrow');
+      if (body) body.style.display = state.setupOpen ? '' : 'none';
+      if (arrow) arrow.textContent = state.setupOpen ? '▾' : '▸';
+
       const inpA = document.getElementById('team-name-a');
       const inpB = document.getElementById('team-name-b');
       if (inpA && inpA.value !== state.teamNames.a) inpA.value = state.teamNames.a;
@@ -674,28 +973,29 @@
         el.innerHTML = '<button class="tab active">Supervivencia · 4x4 (6 entradas)</button>';
         return;
       }
-      const rounds = getRoundsForFormat(state.format);
       el.innerHTML = '';
-      rounds.forEach(cfg => {
+      getRoundsForFormat(state.format).forEach(cfg => {
         const btn = document.createElement('button');
         btn.className = 'tab' + (cfg.id === activeRoundId ? ' active' : '');
-        btn.textContent = `${cfg.name} (${cfg.patterns})`;
-        btn.onclick = () => {
-          activeRoundId = cfg.id;
-          render();
-        };
+        btn.textContent = cfg.name;
+        btn.onclick = () => { activeRoundId = cfg.id; render(); };
         el.appendChild(btn);
       });
     }
 
-    function renderSurvivalSide(team, label) {
+    function renderSurvivalSide(team) {
       const s = state.survival;
       const isA = team === 'a';
+      const label = getTeamLabel(team);
+      const elim = s.eliminated[team] || [];
+      const curIdx = s.current[team];
       const entries = isA ? s.entriesA : s.entriesB;
       const resps = isA ? s.respA : s.respB;
-      const elim = s.eliminated[team] || [];
-      const curIdx = s.current[team] || 0;
-      const total = entries.reduce((acc, v, i) => acc + v + (resps[i] ? 0.5 : 0), 0);
+      const flow = isA ? s.flowA : s.flowB;
+      const tecnica = isA ? s.tecnicaA : s.tecnicaB;
+      const total = getSurvivalCurrentTotal(s, team);
+      const aliveCount = getAliveIndices(team).length;
+      const curName = curIdx >= 0 ? (state.names[team][curIdx] || `${team.toUpperCase()}${curIdx + 1}`) : 'Sin MCs';
 
       const chips = [0, 1, 2].map(i => {
         const name = state.names[team][i] || `${team.toUpperCase()}${i + 1}`;
@@ -704,31 +1004,40 @@
         return `<button class="mc-chip ${isCur ? (isA ? 'active' : 'active-b') : ''} ${isElim ? 'elim' : ''}" onclick="toggleSurvivalElim('${team}',${i})">${name}${isElim ? ' (X)' : ''}</button>`;
       }).join('');
 
-      const rows = entries.map((val, i) => {
-        const btns = BASE_SCORES.map(v => {
-          const cls = val === v ? (isA ? 'selected-a' : 'selected-b') : '';
-          return `<button class="score-btn ${cls}" onclick="setSurvivalEntry('${team}',${i},${v})">${v}</button>`;
-        }).join('');
+      const cards = entries.map((val, i) => {
+        const sub = `${label} · ${curName} · Entrada #${i + 1}`;
         return `
-          <div class="pattern-row">
-            <strong>#${i + 1}</strong>
-            <div class="scores">
-              ${btns}
-              <button class="score-btn ${resps[i] ? 'active' : ''}" onclick="toggleSurvivalResp('${team}',${i})">+0.5</button>
-            </div>
-          </div>
+          <button class="vote-card ${val > 0 || resps[i] ? (isA ? 'has-score-a' : 'has-score-b') : ''}"
+            onclick='openVoteModal(${JSON.stringify({ kind: "surv-entry", team, idx: i, title: `Entrada #${i + 1}`, subtitle: sub })})'>
+            <div class="vote-card-top"><span>#${i + 1}</span><span>Tocar</span></div>
+            <div class="vote-card-mc">${curName}</div>
+            <div class="vote-card-val ${team}">${fmtNum(val + (resps[i] ? 0.5 : 0))} pts</div>
+            ${resps[i] ? '<span class="resp-pill">+0.5 Resp</span>' : ''}
+          </button>
         `;
       }).join('');
 
+      const extraHtml = `
+        <div class="extra-row">
+          <button class="extra-card" onclick='openVoteModal(${JSON.stringify({ kind: "surv-extra", team, field: "flow", title: "Flow", subtitle: `${label} · ${curName}` })})'>
+            <span>Flow</span><span>${fmtNum(flow)}</span>
+          </button>
+          <button class="extra-card" onclick='openVoteModal(${JSON.stringify({ kind: "surv-extra", team, field: "tecnica", title: "Técnica", subtitle: `${label} · ${curName}` })})'>
+            <span>Técnica</span><span>${fmtNum(tecnica)}</span>
+          </button>
+        </div>
+      `;
+
       return `
-        <div class="round-card">
-          <div class="round-head">
+        <div class="side-card">
+          <div class="side-head ${team}">
             <span>${label} · Racha ${s.streak[team] || 0}</span>
             <span>${fmtNum(total)} pts</span>
           </div>
-          <div class="muted">Toca un MC para marcar/quitar eliminado:</div>
+          <div class="muted">Tocá un MC para eliminar/revivir (${aliveCount} vivos):</div>
           <div class="mc-chip-row">${chips}</div>
-          ${rows}
+          <div class="cards-grid">${cards}</div>
+          ${extraHtml}
         </div>
       `;
     }
@@ -737,6 +1046,9 @@
       const s = state.survival;
       const labelA = getTeamLabel('a');
       const labelB = getTeamLabel('b');
+      const aliveA = getAliveIndices('a').length;
+      const aliveB = getAliveIndices('b').length;
+      const over = aliveA === 0 || aliveB === 0;
       const bestInfo = getBestBattle(s);
       const record = getIndividualRecord(s);
 
@@ -745,42 +1057,45 @@
         : 'Sin cruces cerrados';
 
       const histHtml = s.history.slice().reverse().map(h => {
-        const nameA = state.names.a[h.mcA] || `A${h.mcA + 1}`;
-        const nameB = state.names.b[h.mcB] || `B${h.mcB + 1}`;
+        const nameA = h.nameA || state.names.a[h.mcA] || `A${h.mcA + 1}`;
+        const nameB = h.nameB || state.names.b[h.mcB] || `B${h.mcB + 1}`;
         const winLabel = h.winner === 'a' ? `${labelA} (${nameA})` : `${labelB} (${nameB})`;
         const isBest = bestInfo && bestInfo.match.id === h.id;
-        const tag = isBest
-          ? ` · <strong style="color:var(--warn);">★ Mejor batalla (${bestInfo.mcName}: ${fmtNum(bestInfo.pts)})</strong>`
-          : '';
-
         return `
           <div class="surv-history-item ${isBest ? 'best' : ''}">
-            <div>${nameA} (${fmtNum(h.ptsA)}) vs ${nameB} (${fmtNum(h.ptsB)}) · <strong>Ganó ${winLabel}</strong>${tag}</div>
+            ${nameA} (<strong>${fmtNum(h.ptsA)}</strong>) vs ${nameB} (<strong>${fmtNum(h.ptsB)}</strong>)
+            · Ganó <strong>${winLabel}</strong>
+            ${isBest ? ` · <strong style="color:var(--warn);">★ Mejor batalla (${bestInfo.mcName}: ${fmtNum(bestInfo.pts)})</strong>` : ''}
           </div>
         `;
       }).join('');
+
+      const overMsg = over
+        ? `<div class="alert-box">Fin de Supervivencia: ${aliveA === 0 ? labelB : labelA} eliminó a todo el equipo rival.</div>`
+        : '';
 
       return `
         <section class="section">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div>
               <div style="font-size:15px;font-weight:800;">Supervivencia 3v3 · 4x4 (6 entradas)</div>
-              <div class="muted">El perdedor queda eliminado. Mejor batalla automática por mayor puntuación individual.</div>
+              <div class="muted">Mejor batalla automática por mayor puntuación individual de un solo MC.</div>
             </div>
             <button class="danger" onclick="resetSurvivalRound()">Reset ronda</button>
           </div>
+          ${overMsg}
           <div class="surv-stats">
             <div class="stat-box"><strong style="color:var(--warn);">Mejor batalla:</strong> ${bestText}</div>
             <div class="stat-box"><strong style="color:var(--warn);">Récord individual:</strong> ${record && record.pts > 0 ? `${record.name} (${fmtNum(record.pts)} pts)` : 'Sin registros'}</div>
           </div>
-          <div class="surv-grid">
-            ${renderSurvivalSide('a', labelA)}
-            ${renderSurvivalSide('b', labelB)}
+          <div class="round-grid" style="margin-top:10px;">
+            ${renderSurvivalSide('a')}
+            ${renderSurvivalSide('b')}
           </div>
-          <div class="surv-close-box">
+          <div style="margin-top:12px;">
             <div class="btn-row">
-              <button class="active" style="flex:1;" onclick="closeSurvivalMatchup('a')">Cerrar cruce · Ganó ${labelA}</button>
-              <button class="active-b" style="flex:1;" onclick="closeSurvivalMatchup('b')">Cerrar cruce · Ganó ${labelB}</button>
+              <button class="active" style="flex:1;" ${over ? 'disabled' : ''} onclick="closeSurvivalMatchup('a')">Cerrar cruce · Ganó ${labelA}</button>
+              <button class="active-b" style="flex:1;" ${over ? 'disabled' : ''} onclick="closeSurvivalMatchup('b')">Cerrar cruce · Ganó ${labelB}</button>
             </div>
             <div style="margin-top:10px;font-size:12px;font-weight:700;color:var(--muted);">Historial de cruces</div>
             ${histHtml || '<div class="muted" style="margin-top:4px;">Sin cruces cerrados todavía.</div>'}
@@ -801,178 +1116,26 @@
       const rounds = getRoundsForFormat(state.format);
       const cfg = rounds.find(r => r.id === activeRoundId) || rounds[0];
       activeRoundId = cfg.id;
-      const isExtra = cfg.id === 'extra_8x8';
-      const roundData = state.roundsByFmt[state.format][cfg.id];
+      const rd = state.roundsByFmt[state.format][cfg.id];
 
-      const renderSide = (team, label) => {
-        const side = roundData[team];
-        const isA = team === 'a';
-        const orderBtns = state.format > 1 && !cfg.id.startsWith('rep_') ? `
-          <div class="btn-row" style="margin-bottom:8px;">
-            <span class="muted">Orden:</span>
-            ${[1, 2, 3].map(o => `<button class="score-btn ${side.order === o ? (isA ? 'active' : 'active-b') : ''}" onclick="applyOrder('${cfg.id}','${team}',${o})">${o}</button>`).join('')}
-          </div>
-        ` : '';
-
-        const rows = side.patterns.map((p, idx) => {
-          const btns = BASE_SCORES.map(v => {
-            const cls = p.score === v ? (isA ? 'selected-a' : 'selected-b') : '';
-            return `<button class="score-btn ${cls}" onclick="setScore('${cfg.id}','${team}',${idx},${v})">${v}</button>`;
-          }).join('');
+      const renderSide = team => {
+        const side = rd[team];
+        const label = getTeamLabel(team);
+        const cards = side.patterns.map((p, idx) => {
+          const mcName = state.names[team][p.mcIdx] || `MC ${p.mcIdx + 1}`;
+          const tag = p.leg ? `${p.leg}` : `#${idx + 1}`;
+          const valTotal = Number(p.score || 0) + (p.resp ? 0.5 : 0);
           return `
-            <div class="pattern-row">
-              <div>
-                <strong>#${idx + 1}</strong>
-                <span class="muted">${state.names[team][p.mcIdx] || `MC ${idx + 1}`}</span>
-              </div>
-              <div class="scores">
-                ${btns}
-                <button class="score-btn ${p.resp ? 'active' : ''}" onclick="toggleResp('${cfg.id}','${team}',${idx})">+0.5 Resp</button>
-              </div>
-            </div>
+            <button class="vote-card ${valTotal > 0 ? (team === 'a' ? 'has-score-a' : 'has-score-b') : ''}"
+              onclick='openVoteModal(${JSON.stringify({ kind: "std-pattern", roundId: cfg.id, team, idx, title: `${cfg.name} · ${tag}`, subtitle: `${label} · ${mcName}` })})'>
+              <div class="vote-card-top"><span>${tag}</span><span>Tocar</span></div>
+              <div class="vote-card-mc">${mcName}</div>
+              <div class="vote-card-val ${team}">${fmtNum(valTotal)} pts</div>
+              ${p.resp ? '<span class="resp-pill">+0.5 Resp</span>' : ''}
+            </button>
           `;
         }).join('');
 
-        const extraHtml = isExtra ? `
-          <div class="pattern-row">
-            <span class="muted">Flow</span>
-            <div class="scores">
-              ${EXTRA_SCORES.map(v => `<button class="score-btn ${side.flow === v ? 'active' : ''}" onclick="setExtra('${cfg.id}','${team}','flow',${v})">${v}</button>`).join('')}
-            </div>
-          </div>
-          <div class="pattern-row">
-            <span class="muted">Técnica</span>
-            <div class="scores">
-              ${EXTRA_SCORES.map(v => `<button class="score-btn ${side.tecnica === v ? 'active' : ''}" onclick="setExtra('${cfg.id}','${team}','tecnica',${v})">${v}</button>`).join('')}
-            </div>
-          </div>
-        ` : '';
-
         return `
-          <div class="round-card">
-            <div class="round-head">
-              <span>${label}</span>
-              <span>${fmtNum(getTeamRoundTotal(side, isExtra))} pts</span>
-            </div>
-            ${orderBtns}
-            ${rows}
-            ${extraHtml}
-          </div>
-        `;
-      };
-
-      container.innerHTML = `
-        <section class="section">
-          <div style="font-weight:800;margin-bottom:6px;">${cfg.name}</div>
-          ${renderSide('a', getTeamLabel('a'))}
-          ${renderSide('b', getTeamLabel('b'))}
-        </section>
-      `;
-    }
-
-    function renderTotals() {
-      const labelA = getTeamLabel('a');
-      const labelB = getTeamLabel('b');
-      const isSurv = state.mode === 'survival';
-      const mvpSection = document.getElementById('mvp-section');
-      if (mvpSection) mvpSection.style.display = isSurv ? 'none' : '';
-
-      let totalA = 0;
-      let totalB = 0;
-      const mvp = [];
-
-      if (isSurv) {
-        const s = state.survival;
-        totalA = s.history.filter(h => h.winner === 'a').length + s.entriesA.reduce((a, v, i) => a + v + (s.respA[i] ? 0.5 : 0), 0);
-        totalB = s.history.filter(h => h.winner === 'b').length + s.entriesB.reduce((a, v, i) => a + v + (s.respB[i] ? 0.5 : 0), 0);
-      } else {
-        const rounds = getRoundsForFormat(state.format);
-        ['a', 'b'].forEach(team => {
-          for (let i = 0; i < state.format; i++) {
-            mvp.push({
-              team,
-              name: state.names[team][i] || `${team.toUpperCase()}${i + 1}`,
-              pts: 0
-            });
-          }
-        });
-
-        rounds.forEach(cfg => {
-          const isExtra = cfg.id === 'extra_8x8';
-          const rd = state.roundsByFmt[state.format][cfg.id];
-          totalA += getTeamRoundTotal(rd.a, isExtra);
-          totalB += getTeamRoundTotal(rd.b, isExtra);
-
-          ['a', 'b'].forEach(team => {
-            rd[team].patterns.forEach(p => {
-              const idx = (team === 'a' ? 0 : state.format) + (p.mcIdx % state.format);
-              if (mvp[idx]) mvp[idx].pts += (p.score || 0) + (p.resp ? 0.5 : 0);
-            });
-          });
-        });
-      }
-
-      const totalAEl = document.getElementById('total-a');
-      const totalBEl = document.getElementById('total-b');
-      const badgeEl = document.getElementById('mvp-badge');
-
-      totalAEl.textContent = `${labelA}: ${fmtNum(totalA)}`;
-      totalBEl.textContent = `${labelB}: ${fmtNum(totalB)}`;
-
-      const diff = totalA - totalB;
-      document.getElementById('status-diff').textContent =
-        diff === 0 ? 'Empate' : diff > 0 ? `Ventaja ${labelA} (+${fmtNum(diff)})` : `Ventaja ${labelB} (+${fmtNum(Math.abs(diff))})`;
-
-      if (isSurv) {
-        const bestInfo = getBestBattle(state.survival);
-        badgeEl.textContent = bestInfo ? `Mejor batalla: ${bestInfo.mcName} (${fmtNum(bestInfo.pts)})` : 'Mejor batalla: -';
-      } else {
-        mvp.sort((x, y) => y.pts - x.pts);
-        const top = mvp[0];
-        badgeEl.textContent = top && top.pts > 0 ? `MVP: ${top.name} (${fmtNum(top.pts)})` : 'MVP: -';
-
-        const listEl = document.getElementById('mvp-list');
-        if (listEl) {
-          listEl.innerHTML = mvp
-            .map(m => `<div class="mvp-item"><span>${m.name} (${getTeamLabel(m.team)})</span><strong>${fmtNum(m.pts)} pts</strong></div>`)
-            .join('');
-        }
-      }
-
-      const key = `${state.mode}:${state.format}:${totalA}:${totalB}:${badgeEl.textContent}`;
-      if (key !== lastTotalsKey) {
-        lastTotalsKey = key;
-        triggerPop(totalAEl);
-        triggerPop(totalBEl);
-        triggerPop(badgeEl);
-      }
-    }
-
-    function render() {
-      const isSurv = state.mode === 'survival';
-      [1, 2, 3].forEach(n => {
-        const el = document.getElementById(`fmt-${n}`);
-        if (el) el.className = !isSurv && state.format === n ? 'active' : '';
-      });
-      const survBtn = document.getElementById('fmt-survival');
-      if (survBtn) survBtn.className = isSurv ? 'active' : '';
-
-      renderNames();
-      renderTabs();
-      renderRound();
-      renderTotals();
-    }
-
-    try {
-      render();
-    } catch (err) {
-      document.body.insertAdjacentHTML(
-        'beforeend',
-        '<pre style="color:#ff6b6b;background:#111;padding:12px;white-space:pre-wrap;font-size:12px;">' +
-          (err && err.stack ? err.stack : err) +
-        '</pre>'
-      );
-    }
-  </script>
-</body>
-</html>
+          <div class="side-card">
+            <div class="side-h
